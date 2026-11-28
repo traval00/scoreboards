@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Public Scoreboard — Paper Records, In the Open</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+    </style>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #06090d;
+        --bg2: #0a1016;
+        --panel: #0c141c;
+        --panel-edge: #1b2c3a;
+        --ink: #e8f4f8;
+        --muted: #93a9b5;
+        --faint: #5f7684;
+        --cyan: #22d3ee;
+        --cyan-dim: #0e7490;
+        --green: #34d399;
+        --red: #f87171;
+        --amber: #fbbf24;
+        --mono: "SF Mono", "Cascadia Code", Consolas, "Roboto Mono", monospace;
+        --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(34,211,238,.10), transparent 60%),
+          radial-gradient(700px 420px at -10% 30%, rgba(34,211,238,.05), transparent 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 320px);
+        color: var(--ink);
+        font-family: var(--sans);
+        line-height: 1.5;
+      }
+      /* faint HUD grid */
+      body::before {
+        content: "";
+        position: fixed; inset: 0;
+        background:
+          linear-gradient(rgba(34,211,238,.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(34,211,238,.045) 1px, transparent 1px);
+        background-size: 44px 44px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 20px 64px; }
+
+      /* ---------- header ---------- */
+      header { padding: 44px 0 8px; }
+      .brandline {
+        font-family: var(--mono);
+        font-size: .78rem; letter-spacing: .22em; text-transform: uppercase;
+        color: var(--cyan);
+        display: flex; align-items: center; gap: 12px;
+      }
+      .brandline::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--cyan-dim), transparent); }
+      h1 {
+        margin: 14px 0 6px;
+        font-size: clamp(2rem, 6vw, 3.2rem);
+        font-weight: 800; letter-spacing: -.01em; line-height: 1.05;
+      }
+      h1 .accent { color: var(--cyan); }
+      .lede { margin: 0; max-width: 62ch; color: var(--muted); font-size: 1.02rem; }
+      .lede strong { color: var(--ink); }
+      .meta-row {
+        display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
+      }
+      .chip {
+        font-family: var(--mono); font-size: .78rem;
+        border: 1px solid var(--panel-edge); background: rgba(12,20,28,.8);
+        padding: 7px 12px; border-radius: 6px; color: var(--muted);
+      }
+      .chip b { color: var(--ink); font-weight: 600; }
+      .chip.paper { border-color: var(--cyan-dim); color: var(--cyan); }
+      /* ---------- freshness banner ---------- */
+      .fresh-box {
+        margin-top: 20px;
+        border: 1px solid var(--cyan-dim);
+        border-left: 4px solid var(--cyan);
+        border-radius: 8px;
+        background: rgba(34,211,238,.07);
+        padding: 16px 18px;
+      }
+      .fresh-box .asof {
+        font-family: var(--mono); font-weight: 700;
+        font-size: clamp(1.05rem, 3.6vw, 1.35rem); line-height: 1.25;
+        color: var(--ink);
+      }
+      .fresh-box .age {
+        margin-top: 5px;
+        font-family: var(--mono); font-size: .95rem; font-weight: 700; letter-spacing: .06em;
+        color: var(--green);
+      }
+      .fresh-box.stale { border-color: var(--amber); border-left-color: var(--amber); background: rgba(251,191,36,.08); }
+      .fresh-box.stale .age { color: var(--amber); }
+      .fresh-box .cadence { margin-top: 7px; color: var(--muted); font-size: .92rem; }
+
+      .refresh-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+      .refresh-btn {
+        font-family: var(--mono); font-size: .85rem; font-weight: 700; letter-spacing: .14em;
+        color: #06121a; background: var(--cyan); border: 1px solid var(--cyan);
+        padding: 9px 18px; border-radius: 6px; cursor: pointer;
+      }
+      .refresh-btn:hover { background: #67e8f9; border-color: #67e8f9; }
+      .refresh-btn:active { background: var(--cyan-dim); border-color: var(--cyan-dim); color: var(--ink); }
+      .refresh-cap { color: var(--muted); font-size: .88rem; }
+      .pulse {
+        display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+        background: var(--green); margin-right: 7px; vertical-align: 1px;
+        box-shadow: 0 0 8px rgba(52,211,153,.8);
+        animation: pulse 2.2s ease-in-out infinite;
+      }
+      @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+      @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+
+      /* ---------- sections ---------- */
+      section { margin-top: 44px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+      .sec-num { font-family: var(--mono); color: var(--cyan); font-size: .85rem; letter-spacing: .15em; }
+      h2 { margin: 0; font-size: clamp(1.35rem, 3.4vw, 1.8rem); font-weight: 750; letter-spacing: -.01em; }
+      .paper-tag {
+        font-family: var(--mono); font-size: .68rem; letter-spacing: .18em;
+        color: #06121a; background: var(--cyan); font-weight: 700;
+        padding: 3px 8px; border-radius: 4px; text-transform: uppercase;
+      }
+      .sec-sub { margin: 0 0 18px; color: var(--muted); max-width: 68ch; }
+      .sec-sub strong { color: var(--ink); }
+
+      .panel {
+        background: linear-gradient(180deg, rgba(20,32,43,.65), rgba(10,17,24,.9));
+        border: 1px solid var(--panel-edge);
+        border-radius: 10px;
+        padding: 22px;
+      }
+      .stats {
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1px; background: var(--panel-edge);
+        border: 1px solid var(--panel-edge); border-radius: 10px; overflow: hidden;
+      }
+      .stat { background: var(--panel); padding: 18px 18px 14px; }
+      .stat .v { font-family: var(--mono); font-size: clamp(1.3rem, 5.8vw, 2rem); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+      .stat .l { margin-top: 5px; font-size: .8rem; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+      .pos { color: var(--green); } .neg { color: var(--red); } .cy { color: var(--cyan); }
+
+      .winbar { margin-top: 18px; }
+      .winbar .track { display: flex; height: 14px; border-radius: 4px; overflow: hidden; background: #2a1215; }
+      .winbar .w { background: linear-gradient(90deg, #0d9488, var(--green)); }
+      .winbar .labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-top: 7px; }
+      .winbar .labels .gw { color: var(--green); } .winbar .labels .gr { color: var(--red); }
+
+      .rules { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+      .rules li { display: flex; gap: 10px; color: var(--muted); font-size: .95rem; }
+      .rules li::before { content: "▸"; color: var(--cyan); font-family: var(--mono); flex: none; }
+      .rules li strong { color: var(--ink); }
+
+      /* gate checklist */
+      .gate { margin-top: 18px; border: 1px solid var(--panel-edge); border-radius: 10px; overflow: hidden; }
+      .gate-head {
+        display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        background: rgba(34,211,238,.06); padding: 14px 18px; border-bottom: 1px solid var(--panel-edge);
+      }
+      .gate-head .t { font-family: var(--mono); font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+      .gate-verdict {
+        font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .1em;
+        color: var(--amber); border: 1px solid var(--amber); border-radius: 5px; padding: 4px 10px;
+      }
+      .gate ul { margin: 0; padding: 8px 18px 14px; list-style: none; }
+      .gate li { display: flex; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed rgba(27,44,58,.8); color: var(--muted); }
+      .gate li:last-child { border-bottom: none; }
+      .gate .mark { font-family: var(--mono); font-weight: 700; flex: none; width: 1.2em; text-align: center; }
+      .gate .mark.ok { color: var(--green); } .gate .mark.no { color: var(--red); }
+      .gate li b { color: var(--ink); font-weight: 600; }
+      .gate-note { padding: 0 18px 16px; color: var(--muted); font-size: .92rem; margin: 0; }
+      .gate-note strong { color: var(--ink); }
+
+      /* tier split */
+      .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+      @media (max-width: 620px) { .tiers { grid-template-columns: 1fr; } }
+      .tier { border: 1px solid var(--panel-edge); border-radius: 10px; padding: 18px; background: var(--panel); }
+      .tier h3 { margin: 0 0 4px; font-size: 1rem; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .tier .big { font-family: var(--mono); font-size: 1.6rem; font-weight: 700; margin: 6px 0 2px; }
+      .tier p { margin: 0; color: var(--muted); font-size: .9rem; }
+      .retired {
+        font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; font-weight: 700;
+        color: var(--red); border: 1px solid var(--red); border-radius: 4px; padding: 2px 7px; text-transform: uppercase;
+      }
+      .active-tag {
+        font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; font-weight: 700;
+        color: var(--green); border: 1px solid var(--green); border-radius: 4px; padding: 2px 7px; text-transform: uppercase;
+      }
+
+      .graded { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .gchip { font-family: var(--mono); font-size: .85rem; border: 1px solid var(--panel-edge); border-radius: 6px; padding: 9px 13px; background: var(--panel); color: var(--muted); }
+      .gchip b { font-size: 1.05rem; }
+      .gchip .gt { color: var(--green); } .gchip .gs { color: var(--red); } .gchip .go { color: var(--amber); }
+
+      table.audit { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .95rem; }
+      table.audit th, table.audit td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--panel-edge); }
+      table.audit th { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+      table.audit td.pts { font-family: var(--mono); text-align: right; color: var(--red); font-weight: 600; }
+      table.audit td.gate-name { color: var(--ink); }
+      table.audit td .saving { color: var(--green); font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; border: 1px solid var(--green); border-radius: 4px; padding: 2px 6px; }
+      @media (max-width: 620px) {
+        table.audit th:nth-child(3), table.audit td:nth-child(3) { display: none; }
+      }
+
+      /* settled trades */
+      table.trades { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: .95rem; }
+      table.trades th, table.trades td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--panel-edge); }
+      table.trades th { font-family: var(--mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+      table.trades td.mkt { color: var(--ink); }
+      table.trades td .res { font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .1em; }
+      table.trades td .res.win { color: var(--green); }
+      table.trades td .res.loss { color: var(--red); }
+      table.trades td.pnl { font-family: var(--mono); text-align: right; font-weight: 600; white-space: nowrap; }
+      table.trades td.pnl.win { color: var(--green); }
+      table.trades td.pnl.loss { color: var(--red); }
+
+      /* hot hours */
+      .verdict-box {
+        margin-top: 18px; border-left: 3px solid var(--cyan);
+        background: rgba(34,211,238,.05); padding: 16px 18px; border-radius: 0 8px 8px 0;
+        font-size: 1.02rem;
+      }
+      .verdict-box .who { display: block; margin-top: 6px; font-family: var(--mono); font-size: .75rem; letter-spacing: .12em; color: var(--faint); text-transform: uppercase; }
+
+      /* shadow lanes */
+      .shadow-tag {
+        font-family: var(--mono); font-size: .66rem; letter-spacing: .16em; font-weight: 700;
+        color: var(--amber); border: 1px solid var(--amber); border-radius: 4px; padding: 2px 7px; text-transform: uppercase;
+      }
+      .shadow-line { margin: 18px 0 0; color: var(--muted); max-width: 68ch; }
+      .shadow-line strong { color: var(--ink); }
+
+      footer {
+        margin-top: 56px; border-top: 1px solid var(--panel-edge); padding-top: 22px;
+        color: var(--muted); font-size: .92rem;
+      }
+      footer .brand { font-family: var(--mono); color: var(--cyan); letter-spacing: .18em; text-transform: uppercase; font-size: .78rem; margin-bottom: 8px; }
+      footer p { margin: 0 0 8px; max-width: 70ch; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <div class="brandline">Built by an Operator — Not a Quant</div>
+        <h1>The Public <span class="accent">Scoreboard</span></h1>
+        <p class="lede">Every system I run keeps receipts — and here they are, in the open. <strong>Wins and losses, side by side.</strong> Nothing cherry-picked, nothing hidden. If a system is red, it says so right here, because a record you can trust beats a highlight reel every time.</p>
+        <div class="meta-row">
+          <span class="chip paper">ALL RECORDS: PAPER</span>
+          <span class="chip"><span class="pulse"></span><b>Updated</b>&nbsp;2:56 AM CT, Sat Nov 28, 2026</span>
+          <span class="chip"><b>Source:</b>&nbsp;each system's own graded log</span>
+        </div>
+        <div class="fresh-box" id="freshBox">
+          <div class="asof">Numbers as of November 28, 2026, 2:56 AM CT</div>
+          <div class="age" id="freshAge">Snapshot age: checking…</div>
+          <div class="cadence">New snapshots publish at :00, :15, :30 and :45 Central.</div>
+        </div>
+        <div class="refresh-row">
+          <button type="button" class="refresh-btn" onclick="location.reload()">↻ REFRESH</button>
+          <span class="refresh-cap">This page also reloads itself on its own, right after each quarter mark — or tap to pull the newest snapshot now.</span>
+        </div>
+      </header>
+
+      <!-- SECTION 1 -->
+      <section aria-labelledby="s1">
+        <div class="sec-head">
+          <span class="sec-num">01</span>
+          <h2 id="s1">Polymarket Vet</h2>
+          <span class="paper-tag">Paper</span>
+        </div>
+        <p class="sec-sub">Prediction-market scout on Polymarket's 5-minute Bitcoin up/down markets. <strong>Paper only — no wallet, no orders, ever.</strong> It exists to make a claim prove itself with numbers before anyone believes it.</p>
+        <div class="stats">
+          <div class="stat"><div class="v">500</div><div class="l">Settled signals</div></div>
+          <div class="stat"><div class="v"><span class="pos">392</span>–<span class="neg">108</span></div><div class="l">Wins – Losses</div></div>
+          <div class="stat"><div class="v cy">78.4%</div><div class="l">Win rate</div></div>
+          <div class="stat"><div class="v pos">+$5,612.12</div><div class="l">Net paper P&amp;L</div></div>
+        </div>
+        <div class="winbar" aria-hidden="true">
+          <div class="track"><div class="w" style="width:78.4%"></div></div>
+          <div class="labels"><span class="gw">392 WINS · 78.4%</span><span class="gr">108 LOSSES · 21.6%</span></div>
+        </div>
+        <table class="trades">
+          <thead>
+            <tr><th>Market</th><th>Trade</th><th>Result</th><th style="text-align:right">Paper P&amp;L</th></tr>
+          </thead>
+                    <tbody>
+            <tr>
+              <td class="mkt">BTC 5-min</td>
+              <td>Down @ 29.5¢ · 2:55 AM CT</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$35.85</td>
+            </tr>
+            <tr>
+              <td class="mkt">BTC 5-min</td>
+              <td>Down @ 49.5¢ · 2:50 AM CT</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$15.30</td>
+            </tr>
+            <tr>
+              <td class="mkt">BTC 5-min</td>
+              <td>Down @ 47.5¢ · 2:45 AM CT</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$16.58</td>
+            </tr>
+            <tr>
+              <td class="mkt">BTC 5-min</td>
+              <td>Up @ 56.5¢ · 2:40 AM CT</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$11.55</td>
+            </tr>
+            <tr>
+              <td class="mkt">BTC 5-min</td>
+              <td>Down @ 48.5¢ · 2:35 AM CT</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$15.93</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="rules">
+          <li><strong>$15 paper per signal</strong> — flat size, every time.</li>
+          <li>Only flags a side priced <strong>at least 5¢ cheap</strong> after a cost reserve.</li>
+          <li><strong>Never pays over 70¢</strong> — if the price is rich, it passes.</li>
+          <li><strong>Latest settled:</strong> Down @ 29.5¢ — WIN, +$35.85 paper (2:55 AM CT).</li>
+          <li><strong>Last 5 settled:</strong> 2:55 AM Down @ 29.5¢ WIN +$35.85 · 2:50 AM Down @ 49.5¢ WIN +$15.30 · 2:45 AM Down @ 47.5¢ WIN +$16.58 · 2:40 AM Up @ 56.5¢ WIN +$11.55 · 2:35 AM Down @ 48.5¢ WIN +$15.93.</li>
+          <li><strong>Recent five:</strong> 5W–0L, +$95.21 paper combined (2:35–2:55 AM CT).</li>
+          <li><strong>Score:</strong> 500 settled · 392W–108L · net +$5,612.12 paper.</li>
+        </ul>
+        <div class="verdict-box">
+          <strong>Latest settled (paper): Down @ 29.5¢ — WIN, +$35.85.</strong> The most recent five settled signals went 5W–0L, +$95.21 paper combined.
+          <span class="who">Polymarket Vet · Live board snapshot · Paper only</span></div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section aria-labelledby="s2">
+        <div class="sec-head">
+          <span class="sec-num">02</span>
+          <h2 id="s2">Kalshi Scout</h2>
+          <span class="paper-tag">Paper</span>
+        </div>
+        <p class="sec-sub">The same vet discipline, pointed at Kalshi's 15-minute markets across <strong>twenty avenues</strong>. Prices are the <strong>real asks</strong> on the book — not midpoints — and fees are modeled on every trade. Paper only, graded the same way as everything else on this page: the loss sits right next to the win.</p>
+        <div class="graded" style="margin-top:0">
+          <span class="gchip">BITCOIN · 15-MIN</span>
+          <span class="gchip">GOLD · 15-MIN</span>
+          <span class="gchip">WTI OIL · 15-MIN</span>
+          <span class="gchip">EUR/USD · 15-MIN</span>
+          <span class="gchip">GBP/USD · 15-MIN</span>
+          <span class="gchip">SOLANA · 15-MIN</span>
+          <span class="gchip">ETHEREUM · 15-MIN</span>
+          <span class="gchip">XRP · 15-MIN</span>
+          <span class="gchip">BNB · 15-MIN</span>
+          <span class="gchip">NEAR · 15-MIN</span>
+          <span class="gchip">ZEC · 15-MIN</span>
+          <span class="gchip">DOGE · 15-MIN</span>
+          <span class="gchip">HYPE · 15-MIN</span>
+          <span class="gchip">USD/JPY · 15-MIN</span>
+          <span class="gchip">AUD/USD · 15-MIN</span>
+          <span class="gchip">USD/CAD · 15-MIN</span>
+          <span class="gchip">USD/MXN · 15-MIN</span>
+          <span class="gchip">PLATINUM · 15-MIN</span>
+          <span class="gchip">COPPER · 15-MIN</span>
+          <span class="gchip">SPX · 15-MIN</span>
+        </div>
+        <div class="stats" style="margin-top:18px">
+          <div class="stat"><div class="v">2,114</div><div class="l">Settled signals</div></div>
+          <div class="stat"><div class="v"><span class="pos">856</span>W–<span class="neg">1,258</span>L</div><div class="l">Record</div></div>
+          <div class="stat"><div class="v cy">40.5%</div><div class="l">Win rate</div></div>
+          <div class="stat"><div class="v pos">+$93,642.80</div><div class="l">Net paper P&amp;L</div></div>
+          <div class="stat"><div class="v cy">20</div><div class="l">Avenues watched</div></div>
+        </div>
+
+        <table class="trades">
+          <thead>
+            <tr><th>Avenue</th><th>Settled</th><th>Record</th><th style="text-align:right">Net paper P&amp;L</th></tr>
+          </thead>
+                    <tbody>
+            <tr>
+              <td class="mkt">EUR/USD</td>
+              <td>147 settled</td>
+              <td><span class="pos">102W</span>–<span class="neg">45L</span></td>
+              <td class="pnl win">+$19,800.06</td>
+            </tr>
+            <tr>
+              <td class="mkt">COPPER</td>
+              <td>123 settled</td>
+              <td><span class="pos">40W</span>–<span class="neg">83L</span></td>
+              <td class="pnl win">+$10,140.73</td>
+            </tr>
+            <tr>
+              <td class="mkt">AUD/USD</td>
+              <td>82 settled</td>
+              <td><span class="pos">49W</span>–<span class="neg">33L</span></td>
+              <td class="pnl win">+$7,271.43</td>
+            </tr>
+            <tr>
+              <td class="mkt">PLATINUM</td>
+              <td>92 settled</td>
+              <td><span class="pos">90W</span>–<span class="neg">2L</span></td>
+              <td class="pnl win">+$40,953.05</td>
+            </tr>
+            <tr>
+              <td class="mkt">USD/CAD</td>
+              <td>143 settled</td>
+              <td><span class="pos">46W</span>–<span class="neg">97L</span></td>
+              <td class="pnl win">+$4,148.08</td>
+            </tr>
+            <tr>
+              <td class="mkt">USD/JPY</td>
+              <td>95 settled</td>
+              <td><span class="pos">40W</span>–<span class="neg">55L</span></td>
+              <td class="pnl win">+$1,816.09</td>
+            </tr>
+            <tr>
+              <td class="mkt">GBP/USD</td>
+              <td>101 settled</td>
+              <td><span class="pos">29W</span>–<span class="neg">72L</span></td>
+              <td class="pnl win">+$924.35</td>
+            </tr>
+            <tr>
+              <td class="mkt">WTI</td>
+              <td>137 settled</td>
+              <td><span class="pos">45W</span>–<span class="neg">92L</span></td>
+              <td class="pnl win">+$1,124.04</td>
+            </tr>
+            <tr>
+              <td class="mkt">NEAR</td>
+              <td>131 settled</td>
+              <td><span class="pos">57W</span>–<span class="neg">74L</span></td>
+              <td class="pnl win">+$936.28</td>
+            </tr>
+            <tr>
+              <td class="mkt">BNB</td>
+              <td>168 settled</td>
+              <td><span class="pos">78W</span>–<span class="neg">90L</span></td>
+              <td class="pnl win">+$5,542.99</td>
+            </tr>
+            <tr>
+              <td class="mkt">USD/MXN</td>
+              <td>61 settled</td>
+              <td><span class="pos">26W</span>–<span class="neg">35L</span></td>
+              <td class="pnl win">+$612.53</td>
+            </tr>
+            <tr>
+              <td class="mkt">DOGE</td>
+              <td>129 settled</td>
+              <td><span class="pos">43W</span>–<span class="neg">86L</span></td>
+              <td class="pnl win">+$350.70</td>
+            </tr>
+            <tr>
+              <td class="mkt">ZEC</td>
+              <td>122 settled</td>
+              <td><span class="pos">35W</span>–<span class="neg">87L</span></td>
+              <td class="pnl loss">−$23.48</td>
+            </tr>
+            <tr>
+              <td class="mkt">SPX</td>
+              <td>20 settled</td>
+              <td><span class="pos">5W</span>–<span class="neg">15L</span></td>
+              <td class="pnl win">+$12.23</td>
+            </tr>
+            <tr>
+              <td class="mkt">BTC</td>
+              <td>115 settled</td>
+              <td><span class="pos">36W</span>–<span class="neg">79L</span></td>
+              <td class="pnl win">+$22.24</td>
+            </tr>
+            <tr>
+              <td class="mkt">XRP</td>
+              <td>89 settled</td>
+              <td><span class="pos">27W</span>–<span class="neg">62L</span></td>
+              <td class="pnl win">+$58.24</td>
+            </tr>
+            <tr>
+              <td class="mkt">ETH</td>
+              <td>91 settled</td>
+              <td><span class="pos">21W</span>–<span class="neg">70L</span></td>
+              <td class="pnl loss">−$304.94</td>
+            </tr>
+            <tr>
+              <td class="mkt">GOLD</td>
+              <td>63 settled</td>
+              <td><span class="pos">26W</span>–<span class="neg">37L</span></td>
+              <td class="pnl win">+$472.90</td>
+            </tr>
+            <tr>
+              <td class="mkt">HYPE</td>
+              <td>127 settled</td>
+              <td><span class="pos">34W</span>–<span class="neg">93L</span></td>
+              <td class="pnl loss">−$109.21</td>
+            </tr>
+            <tr>
+              <td class="mkt">SOL</td>
+              <td>78 settled</td>
+              <td><span class="pos">27W</span>–<span class="neg">51L</span></td>
+              <td class="pnl loss">−$105.51</td>
+            </tr>
+            <tr style="border-top:2px solid var(--panel-edge); font-weight:700">
+              <td class="mkt"><strong>Total</strong></td>
+              <td><strong>2,114 settled</strong></td>
+              <td><span class="pos">856W</span>–<span class="neg">1,258L</span></td>
+              <td class="pnl win">+$93,642.80</td>
+            </tr>          </tbody>
+        </table>
+        <p style="margin:10px 2px 0; color:var(--muted); font-size:.88rem; line-height:1.5;">Headline totals: 2,114 settled · 856W–1,258L · +$93,642.80 paper. By day (CT): Nov 20 +$4,420.81 · Nov 21 +$3.50 · Nov 22 +$2,088.13 · Nov 23 +$29,835.98 · Nov 24 +$34,248.62 · Nov 25 +$22,996.24 · Nov 27 +$12.80 · Nov 28 +$36.72. Open positions: 0.</p>
+
+        <table class="trades">
+          <thead>
+            <tr><th>Avenue</th><th>Trade</th><th>Result</th><th style="text-align:right">Paper P&amp;L</th></tr>
+          </thead>
+                    <tbody>
+            <tr>
+              <td class="mkt">EUR/USD</td>
+              <td>Yes @ 7¢ · 6:31 PM CT Nov 25 · KXEURUSD15M-26NOV251930-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">WTI Oil</td>
+              <td>No @ 39¢ · 11:01 PM CT Nov 27 · KXWTI15M-26NOV280000-00</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">GBP/USD</td>
+              <td>Yes @ 69¢ · 3:46 PM CT Nov 27 · KXGBPUSD15M-26NOV271645-30</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$6.74</td>
+            </tr>
+            <tr>
+              <td class="mkt">GOLD</td>
+              <td>Yes @ 9.3¢ · 6:31 PM CT Nov 25 · KXGOLD15M-26NOV251930-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">Bitcoin</td>
+              <td>No @ 70¢ · 6:31 PM CT Nov 27 · KXBTC15M-26NOV271930-30</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$6.43</td>
+            </tr>
+            <tr>
+              <td class="mkt">USD/JPY</td>
+              <td>No @ 65¢ · 4:01 PM CT Nov 27 · KXUSDJPY15M-26NOV271700-30</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$8.08</td>
+            </tr>
+            <tr>
+              <td class="mkt">AUD/USD</td>
+              <td>Yes @ 43¢ · 3:46 PM CT Nov 27 · KXAUDUSD15M-26NOV271645-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">USD/CAD</td>
+              <td>No @ 9¢ · 3:46 PM CT Nov 27 · KXUSDCAD15M-26NOV271645-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">USD/MXN</td>
+              <td>No @ 48¢ · 3:46 PM CT Nov 27 · KXUSDMXN15M-26NOV271645-30</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$16.25</td>
+            </tr>
+            <tr>
+              <td class="mkt">SOL</td>
+              <td>No @ 13¢ · 5:46 PM CT Nov 27 · KXSOL15M-26NOV271845-45</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">ETH</td>
+              <td>No @ 5.5¢ · 5:46 PM CT Nov 27 · KXETH15M-26NOV271845-45</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">XRP</td>
+              <td>Yes @ 64¢ · 6:16 PM CT Nov 27 · KXXRP15M-26NOV271915-15</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$8.44</td>
+            </tr>
+            <tr>
+              <td class="mkt">BNB</td>
+              <td>No @ 45¢ · 2:31 AM CT Nov 28 · KXBNB15M-26NOV280330-30</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$18.33</td>
+            </tr>
+            <tr>
+              <td class="mkt">NEAR</td>
+              <td>No @ 21¢ · 12:16 AM CT Nov 28 · KXNEAR15M-26NOV280115-15</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">ZEC</td>
+              <td>Yes @ 14¢ · 1:01 AM CT Nov 28 · KXZEC15M-26NOV280200-00</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">DOGE</td>
+              <td>No @ 67¢ · 5:16 PM CT Nov 27 · KXDOGE15M-26NOV271815-15</td>
+              <td><span class="res win">WIN</span></td>
+              <td class="pnl win">+$7.39</td>
+            </tr>
+            <tr>
+              <td class="mkt">HYPE</td>
+              <td>Yes @ 24¢ · 5:46 PM CT Nov 27 · KXHYPE15M-26NOV271845-45</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">PLATINUM</td>
+              <td>Yes @ 33¢ · 6:31 PM CT Nov 25 · KXPLATINUM15M-26NOV251930-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">COPPER</td>
+              <td>Yes @ 22¢ · 6:31 PM CT Nov 25 · KXCOPPER15M-26NOV251930-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+            <tr>
+              <td class="mkt">SPX</td>
+              <td>Yes @ 35¢ · 2:31 PM CT Nov 25 · KXINX15M-26NOV251530-30</td>
+              <td><span class="res loss">LOSS</span></td>
+              <td class="pnl loss">−$15.00</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul class="rules">
+          <li><strong>$15 paper per signal</strong> — flat size, same as the Polymarket vet.</li>
+          <li>Only fires when a side is priced <strong>at least 5¢ cheap after fees</strong>, and <strong>never pays over 70¢</strong>.</li>
+          <li><strong>Two thousand one hundred fourteen settled so far</strong> — a brand-new book, and it starts in the open like every other one here. Last settled per lane (paper): WTI: No @ 39¢, LOSS −$15.00 (11:01 PM CT Nov 27) · EUR/USD: Yes @ 7¢, LOSS −$15.00 (6:31 PM CT Nov 25) · GBP/USD: Yes @ 69¢, WIN +$6.74 (3:46 PM CT) · GOLD: Yes @ 9.3¢, LOSS −$15.00 (6:31 PM CT Nov 25) · BTC: No @ 70¢, WIN +$6.43 (6:31 PM CT) · USD/JPY: No @ 65¢, WIN +$8.08 (4:01 PM CT) · AUD/USD: Yes @ 43¢, LOSS −$15.00 (3:46 PM CT) · USD/CAD: No @ 9¢, LOSS −$15.00 (3:46 PM CT) · USD/MXN: No @ 48¢, WIN +$16.25 (3:46 PM CT) · SOL: No @ 13¢, LOSS −$15.00 (5:46 PM CT) · ETH: No @ 5.5¢, LOSS −$15.00 (5:46 PM CT) · XRP: Yes @ 64¢, WIN +$8.44 (6:16 PM CT) · BNB: No @ 45¢, WIN +$18.33 (2:31 AM CT Nov 28) · NEAR: No @ 21¢, LOSS −$15.00 (12:16 AM CT Nov 28) · ZEC: Yes @ 14¢, LOSS −$15.00 (1:01 AM CT Nov 28) · DOGE: No @ 67¢, WIN +$7.39 (5:16 PM CT) · HYPE: Yes @ 24¢, LOSS −$15.00 (5:46 PM CT) · PLATINUM: Yes @ 33¢, LOSS −$15.00 (6:31 PM CT Nov 25) · COPPER: Yes @ 22¢, LOSS −$15.00 (6:31 PM CT Nov 25) · SPX: Yes @ 35¢, LOSS −$15.00 (2:31 PM CT Nov 25).</li>
+          <li><strong>Reconciliation:</strong> the headline is +$93,642.80 — 2,114 settled, 856W–1,258L across the twenty lanes above.</li>
+        </ul>
+        <div class="verdict-box">
+          <strong>Kalshi board (paper) — live snapshot 2:44 AM CT, window closes 2:45 AM CT.</strong> 9 avenues, 0 BUY / 9 WAIT, 0 open. BTC: WAIT (spot 59,552.2, target 59,610.82, Yes 0.6¢ / No 99.5¢, model 0.2% Yes, edge −0.5¢) · ETH: WAIT (spot 1,651.62, target 1,654.02, Yes 0.2¢ / No 99.9¢, model 0.0% Yes, edge −0.2¢) · SOL: WAIT (spot 71.0687, target 71.1383, Yes 0.4¢ / No 99.7¢, model 1.1% Yes, edge +0.7¢) · XRP: WAIT (spot 0.93912, target 0.9413, Yes 0.1¢ / No 100¢, model 0.0% Yes, edge −0.1¢) · DOGE: WAIT (spot 0.0566595, target 0.056833, Yes 0.1¢ / No 100¢, model 0.0% Yes, edge −0.1¢) · BNB: WAIT (spot 549.5, target 550.98, Yes 0.1¢ / No 100¢, model 0.0% Yes, edge −0.1¢) · HYPE: WAIT (spot 63.44, target 63.8518, Yes 0.1¢ / No 100¢, model 0.0% Yes, edge −0.1¢) · NEAR: WAIT (spot 3.0089, target 3.0227, Yes 0.1¢ / No 100¢, model 0.0% Yes, edge −0.1¢) · ZEC: WAIT (spot 730.95, target 733.2572, Yes 0.1¢ / No 100¢, model 0.0% Yes, edge −0.1¢).
+          <span class="who">Kalshi Scout · Live board snapshot · Paper only</span></div>
+
+      </section>
+
+      <!-- SECTION 3 -->
+      <section aria-labelledby="s3h">
+        <div class="sec-head">
+          <span class="sec-num">03</span>
+          <h2 id="s3h">Hot Hours</h2>
+          <span class="paper-tag">Paper</span>
+        </div>
+        <p class="sec-sub">An idea worth stealing: log what time of day the winning coins launch, and the vet can scan hardest when it matters. Latest read: Nov 27, 2026 — <strong>757 graded coins</strong> in the book, <strong>172 matched to a launch hour</strong> (23%, 585 unmatched) (Central).</p>
+        <div class="stats">
+          <div class="stat"><div class="v">757</div><div class="l">Graded coins in the book</div></div>
+          <div class="stat"><div class="v">172</div><div class="l">Matched to a launch hour</div></div>
+          <div class="stat"><div class="v cy">8.1%</div><div class="l">Overall TARGET rate · 14 of 172</div></div>
+          <div class="stat"><div class="v cy">20.0%</div><div class="l">Best hour · 11 AM CT · 2 of 10</div></div>
+        </div>
+        <ul class="rules">
+          <li><strong>Early lean:</strong> 11 AM CT is the best hour at 20.0% TARGET (2 of 10, among hours with 10+ coins) — but the samples are small, so it's a lean, not a proven edge.</li>
+          <li><strong>Worst hour (10+ coins):</strong> 2 PM CT (14:00) at 8.3% TARGET (1 of 12).</li>
+          <li><strong>Overall TARGET rate (matched):</strong> 14 of 172 = 8.1% — the base rate every hour has to beat before it means anything.</li>
+        </ul>
+        <div class="verdict-box">
+          <strong>&ldquo;No proven hot hour yet — the tracker keeps collecting until the numbers earn belief.&rdquo;</strong>
+          <span class="who">The verdict, as written in the log</span>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section aria-labelledby="s3">
+        <div class="sec-head">
+          <span class="sec-num">04</span>
+          <h2 id="s3">Shadow Lanes</h2>
+          <span class="paper-tag">Paper</span>
+          <span class="shadow-tag">Shadow / Calibration Only</span>
+        </div>
+        <p class="sec-sub">A 5-minute lane that prices gold with the vet's brain <strong>where no 5-minute market exists yet</strong>. It logs a call every window and grades it against the real price move — but there is <strong>no market price to trade against, so there is no P&amp;L here</strong>. Calibration only: the record is hits, nothing else.</p>
+
+        <div class="tiers" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+          <div class="tier">
+            <h3>Gold 5M <span class="shadow-tag">Shadow</span></h3>
+            <div class="big"><span class="cy">889</span> graded · <span class="cy">703</span> hits · 79.1%</div>
+            <p>Feed: live gold stream. First call already logged — <strong>Fri Nov 20, 2026: model 92% Up on its first window.</strong> Windows are grading as they settle, and the record earns its way up, same as every book on this page.</p>
+          </div>
+          <div class="tier">
+            <h3>EUR/USD 5M <span class="shadow-tag">Shadow</span></h3>
+            <div class="big"><span class="cy">879</span> graded · <span class="cy">632</span> hits · 71.9%</div>
+            <p>Feed is live and windows are grading as they settle. Calibration only, no money line: hits only, same as every shadow lane here.</p>
+          </div>
+          <div class="tier">
+            <h3>GBP/USD 5M <span class="shadow-tag">Shadow</span></h3>
+            <div class="big"><span class="cy">880</span> graded · <span class="cy">597</span> hits · 67.8%</div>
+            <p>Feed is live and windows are grading as they settle. Calibration only, no money line: hits only, same as every shadow lane here.</p>
+          </div>
+        </div>
+
+        <ul class="rules">
+          <li><strong>Same brain, same 5-minute windows</strong> — the vet's model prices gold exactly the way it prices Bitcoin.</li>
+          <li><strong>Hits only, no money line</strong> — a shadow lane can't win or lose dollars; it can only be right or wrong, and both get written down.</li>
+        </ul>
+
+        <p class="shadow-line"><strong>No 5-minute gold market exists on any venue we can touch</strong> — this lane trains the model so it's ready the day one lists.</p>
+      </section>
+
+      <footer>
+        <div class="brand">Built by an Operator — Not a Quant</div>
+        <p>All records paper. Nothing here is financial advice or a promise of returns. The gate decides when real money is even discussed.</p>
+        <p>Numbers pulled from each system's own graded log. Updated November 28, 2026, 2:56 AM CT. This page is a snapshot — it updates when the record does, by rebuild, not by hand-editing history.</p>
+      </footer>
+
+    </div>
+
+    <script>
+      // Snapshot timestamp for this build (America/Chicago, CST = UTC-6).
+      var SNAPSHOT_MS = Date.parse("2026-11-28T02:56:00-06:00");
+
+      // ---- Live snapshot-age readout: FRESH until 16 minutes old, then STALE ----
+      function updateAge() {
+        var el = document.getElementById("freshAge");
+        var box = document.getElementById("freshBox");
+        if (!el || isNaN(SNAPSHOT_MS)) return;
+        var ageMs = Date.now() - SNAPSHOT_MS;
+        if (ageMs < 0) ageMs = 0;
+        var mins = Math.floor(ageMs / 60000);
+        var label;
+        if (mins < 1) label = "Snapshot: under a minute old";
+        else if (mins === 1) label = "Snapshot: 1 min old";
+        else label = "Snapshot: " + mins + " min old";
+        var stale = ageMs > 16 * 60000;
+        el.textContent = label + (stale ? " — STALE" : " — FRESH");
+        if (box) {
+          if (stale) box.classList.add("stale");
+          else box.classList.remove("stale");
+        }
+      }
+      updateAge();
+      setInterval(updateAge, 20000);
+
+      // ---- Auto-reload ~30s after each quarter-hour mark (:00/:15/:30/:45) in America/Chicago ----
+      function msUntilNextReload() {
+        // Current wall-clock time in Chicago, re-parsed as local time so the
+        // difference below is a real elapsed-time delay.
+        var chicagoNow = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
+        var target = new Date(chicagoNow.getTime());
+        target.setSeconds(30, 0);
+        target.setMinutes(Math.floor(chicagoNow.getMinutes() / 15) * 15);
+        if (target.getTime() <= chicagoNow.getTime()) {
+          target.setMinutes(target.getMinutes() + 15);
+        }
+        return target.getTime() - chicagoNow.getTime();
+      }
+      setTimeout(function () { location.reload(); }, msUntilNextReload());
+    </script>
+  </body>
+</html>
