@@ -1,0 +1,108 @@
+{
+ "options": {
+  "bot": "Tradier options",
+  "closed": 0,
+  "heartbeat_ts": 1796817980,
+  "last_events": [
+   {
+    "kind": "check",
+    "text": "Exit manager checked the book Dec 8, 11:57 AM CT: 5 option contracts open - AMD261216P00415000, COIN261218P00096000, MSTR261218P00061000, PL",
+    "ts": 1796752676.963751
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 PLTR261218C00185000 limit @ 6.78 (paper)",
+    "ts": 1796754518.86791
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 MSFT261216C00472500 limit @ 11.07 (paper)",
+    "ts": 1796754562.296724
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 AMD261216P00420000 limit @ 21.98 (paper)",
+    "ts": 1796761547.492742
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 MSFT261216C00477500 limit @ 10.85 (paper)",
+    "ts": 1796761565.438181
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 AMZN261216C00260000 limit @ 6.32 (paper)",
+    "ts": 1796761583.54858
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 PLTR261218C00185000 limit @ 7.1 (paper)",
+    "ts": 1796761599.628685
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_open 1 F261218P00011670 limit @ 0.22 (paper)",
+    "ts": 1796761613.7786
+   }
+  ],
+  "losses": 0,
+  "mode": "PAPER",
+  "open_positions": 5,
+  "trading_mode": "PAPER",
+  "v": 1,
+  "wins": 0
+ },
+ "swing": {
+  "bot": "Tradier swing",
+  "closed": 0,
+  "heartbeat_ts": 1796817980,
+  "last_events": [
+   {
+    "kind": "open",
+    "text": "sell_short 1 MSTR market (paper)",
+    "ts": 1796747361.415328
+   },
+   {
+    "kind": "open",
+    "text": "buy 1 AAPL market (paper)",
+    "ts": 1796747376.599782
+   },
+   {
+    "kind": "check",
+    "text": "Exit manager checked the book Dec 8, 11:57 AM CT: 7 stocks open - AAPL, COIN, MSTR, PLTR, TSLA, UBER, UNH (paper)",
+    "ts": 1796752676.963751
+   },
+   {
+    "kind": "open",
+    "text": "buy 1 AMGN market (paper)",
+    "ts": 1796754472.943183
+   },
+   {
+    "kind": "open",
+    "text": "sell_short 1 SLV market (paper)",
+    "ts": 1796754483.294807
+   },
+   {
+    "kind": "open",
+    "text": "buy 1 AMZN market (paper)",
+    "ts": 1796754494.442978
+   },
+   {
+    "kind": "open",
+    "text": "sell_short 1 F market (paper)",
+    "ts": 1796761522.989439
+   },
+   {
+    "kind": "open",
+    "text": "buy 1 AMZN market (paper)",
+    "ts": 1796761532.496378
+   }
+  ],
+  "losses": 0,
+  "mode": "PAPER",
+  "open_positions": 7,
+  "trading_mode": "PAPER",
+  "v": 1,
+  "wins": 0
+ }
+}
