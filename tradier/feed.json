@@ -130,7 +130,7 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796832914,
+  "heartbeat_ts": 1796833171,
   "last_events": [
    {
     "kind": "check",
@@ -239,7 +239,7 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796832914,
+  "heartbeat_ts": 1796833171,
   "last_events": [
    {
     "kind": "check",
