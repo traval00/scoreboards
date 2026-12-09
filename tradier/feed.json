@@ -1,101 +1,108 @@
 {
  "galaxy": {
-  "available": false,
-  "fix_modes": {},
-  "note": "Galaxy is up but has not cycled yet today - first cycle in the 08:25 AM CT watch window.",
+  "available": true,
+  "fix_modes": {
+   "daily_cap": "SHADOW",
+   "dedupe": "SHADOW",
+   "oco": "SHADOW",
+   "reaper": "SHADOW",
+   "sizer": "SHADOW",
+   "time_exit": "SHADOW"
+  },
+  "note": "",
   "planets": [
    {
     "bot": "CrossBot",
-    "fires_today": null,
+    "fires_today": 0,
     "last_action": "",
     "mode": "SHADOW",
     "name": "Cross",
-    "open_paper": null,
-    "open_shadow": null,
+    "open_paper": 0,
+    "open_shadow": 0,
     "scanned": null,
     "setups": null,
     "signals": null,
-    "status": "WAITING",
+    "status": "WATCHING",
     "system": "options",
-    "verdict": ""
+    "verdict": "TOO FEW TRADES"
    },
    {
     "bot": "MoverBot",
-    "fires_today": null,
+    "fires_today": 0,
     "last_action": "",
     "mode": "SHADOW",
     "name": "Mover",
-    "open_paper": null,
-    "open_shadow": null,
+    "open_paper": 0,
+    "open_shadow": 0,
     "scanned": null,
     "setups": null,
     "signals": null,
-    "status": "WAITING",
+    "status": "WATCHING",
     "system": "options",
-    "verdict": ""
+    "verdict": "TOO FEW TRADES"
    },
    {
     "bot": "OrbBot",
-    "fires_today": null,
+    "fires_today": 0,
     "last_action": "",
     "mode": "SHADOW",
     "name": "Orb",
-    "open_paper": null,
-    "open_shadow": null,
+    "open_paper": 0,
+    "open_shadow": 0,
     "scanned": null,
     "setups": null,
     "signals": null,
-    "status": "WAITING",
+    "status": "WATCHING",
     "system": "options",
-    "verdict": ""
+    "verdict": "TOO FEW TRADES"
    },
    {
     "bot": "VwapBot",
-    "fires_today": null,
+    "fires_today": 0,
     "last_action": "",
     "mode": "SHADOW",
     "name": "Vwap",
-    "open_paper": null,
-    "open_shadow": null,
+    "open_paper": 0,
+    "open_shadow": 0,
     "scanned": null,
     "setups": null,
     "signals": null,
-    "status": "WAITING",
+    "status": "WATCHING",
     "system": "options",
-    "verdict": ""
+    "verdict": "TOO FEW TRADES"
    },
    {
     "bot": "CrossSwingBot",
-    "fires_today": null,
+    "fires_today": 0,
     "last_action": "",
     "mode": "SHADOW",
     "name": "CrossSwing",
-    "open_paper": null,
-    "open_shadow": null,
+    "open_paper": 0,
+    "open_shadow": 0,
     "scanned": null,
     "setups": null,
     "signals": null,
-    "status": "WAITING",
+    "status": "WATCHING",
     "system": "swing",
-    "verdict": ""
+    "verdict": "TOO FEW TRADES"
    },
    {
     "bot": "MoverSwingBot",
-    "fires_today": null,
+    "fires_today": 0,
     "last_action": "",
     "mode": "SHADOW",
     "name": "MoverSwing",
-    "open_paper": null,
-    "open_shadow": null,
+    "open_paper": 0,
+    "open_shadow": 0,
     "scanned": null,
     "setups": null,
     "signals": null,
-    "status": "WAITING",
+    "status": "WATCHING",
     "system": "swing",
-    "verdict": ""
+    "verdict": "TOO FEW TRADES"
    }
   ],
-  "time_ct": "",
+  "time_ct": "2026-12-09 08:25",
   "venue": "SANDBOX"
  },
  "options": {
@@ -125,7 +132,7 @@
    }
   ],
   "closed": 0,
-  "heartbeat_ts": 1796826239,
+  "heartbeat_ts": 1796825184,
   "last_events": [
    {
     "kind": "check",
@@ -226,7 +233,7 @@
    }
   ],
   "closed": 0,
-  "heartbeat_ts": 1796826239,
+  "heartbeat_ts": 1796825184,
   "last_events": [
    {
     "bot": "CrossSwing",
