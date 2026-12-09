@@ -125,7 +125,7 @@
    }
   ],
   "closed": 0,
-  "heartbeat_ts": 1796825184,
+  "heartbeat_ts": 1796825732,
   "last_events": [
    {
     "kind": "check",
@@ -226,7 +226,7 @@
    }
   ],
   "closed": 0,
-  "heartbeat_ts": 1796825184,
+  "heartbeat_ts": 1796825732,
   "last_events": [
    {
     "bot": "CrossSwing",
