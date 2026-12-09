@@ -130,7 +130,7 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796831872,
+  "heartbeat_ts": 1796832140,
   "last_events": [
    {
     "bot": "VwapBot",
@@ -240,7 +240,7 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796831872,
+  "heartbeat_ts": 1796832140,
   "last_events": [
    {
     "kind": "open",
