@@ -130,13 +130,8 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796833171,
+  "heartbeat_ts": 1796833240,
   "last_events": [
-   {
-    "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 9:57 AM CT: 7 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, F261",
-    "ts": 1796831840.19296
-   },
    {
     "bot": "VwapBot",
     "kind": "open",
@@ -180,48 +175,7 @@
    }
   ],
   "mode": "PAPER",
-  "open_positions": [
-   {
-    "bot": "VwapBot",
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "AMD261216P00415000"
-   },
-   {
-    "bot": "VwapBot",
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "AMD261216P00420000"
-   },
-   {
-    "bot": "VwapBot",
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "AMZN261216C00260000"
-   },
-   {
-    "bot": "MoverBot",
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "F261218P00011670"
-   },
-   {
-    "bot": "VwapBot",
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "PLTR261218C00182500"
-   },
-   {
-    "bot": "VwapBot",
-    "side": "buy_to_open",
-    "symbol": "PLTR261218C00185000"
-   },
-   {
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "TSLA261216P00355000"
-   }
-  ],
+  "open_positions": [],
   "trading_mode": "PAPER",
   "v": 1
  },
@@ -239,13 +193,8 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796833171,
+  "heartbeat_ts": 1796833240,
   "last_events": [
-   {
-    "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 9:57 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
-    "ts": 1796831840.19296
-   },
    {
     "kind": "open",
     "text": "sell 1 AMGN market (paper)",
@@ -280,49 +229,17 @@
     "kind": "open",
     "text": "buy_to_cover 1 UNH market (paper)",
     "ts": 1796832370.558392
+   },
+   {
+    "kind": "check",
+    "text": "Exit manager checked the book Dec 9, 3:00 PM CT: 1 stocks open - OLDCO (paper)",
+    "ts": 1796850000.0
    }
   ],
   "mode": "PAPER",
   "open_positions": [
    {
-    "bot": "CrossSwing",
-    "symbol": "AAPL"
-   },
-   {
-    "bot": "CrossSwing",
-    "symbol": "AMGN"
-   },
-   {
-    "bot": "CrossSwing",
-    "symbol": "AMZN"
-   },
-   {
-    "bot": "CrossSwing",
-    "qty": 1,
-    "side": "sell_short",
-    "symbol": "F"
-   },
-   {
-    "bot": "CrossSwing",
-    "symbol": "PLTR"
-   },
-   {
-    "bot": "CrossSwing",
-    "qty": 1,
-    "side": "sell_short",
-    "symbol": "TSLA"
-   },
-   {
-    "bot": "CrossSwing",
-    "qty": 1,
-    "side": "sell_short",
-    "symbol": "UBER"
-   },
-   {
-    "bot": "CrossSwing",
-    "qty": 1,
-    "side": "sell_short",
-    "symbol": "UNH"
+    "symbol": "OLDCO"
    }
   ],
   "trading_mode": "PAPER",
