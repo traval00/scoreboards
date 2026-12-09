@@ -132,7 +132,7 @@
    }
   ],
   "closed": 0,
-  "heartbeat_ts": 1796826779,
+  "heartbeat_ts": 1796826900,
   "last_events": [
    {
     "bot": "VwapBot",
@@ -178,8 +178,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 8:26 AM CT: 3 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000 (pape",
-    "ts": 1796826392.255972
+    "text": "Exit manager checked the book Dec 9, 8:33 AM CT: 6 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, COIN",
+    "ts": 1796826783.022401
    }
   ],
   "losses": 0,
@@ -202,6 +202,23 @@
     "qty": 1,
     "side": "buy_to_open",
     "symbol": "AMZN261216C00260000"
+   },
+   {
+    "qty": 1,
+    "side": "buy_to_open",
+    "symbol": "COIN261218P00096000"
+   },
+   {
+    "bot": "MoverBot",
+    "qty": 1,
+    "side": "buy_to_open",
+    "symbol": "F261218P00011670"
+   },
+   {
+    "bot": "MoverBot",
+    "qty": 1,
+    "side": "buy_to_open",
+    "symbol": "MSFT261216C00477500"
    }
   ],
   "trading_mode": "PAPER",
@@ -224,50 +241,47 @@
    }
   ],
   "closed": 0,
-  "heartbeat_ts": 1796826779,
+  "heartbeat_ts": 1796826900,
   "last_events": [
    {
-    "bot": "CrossSwing",
-    "kind": "open",
-    "text": "buy 1 AMZN market (paper)",
-    "ts": 1796754494.442978
-   },
-   {
-    "bot": "CrossSwing",
-    "kind": "open",
-    "text": "sell_short 1 F market (paper)",
-    "ts": 1796761522.989439
-   },
-   {
-    "bot": "CrossSwing",
-    "kind": "open",
-    "text": "buy 1 AMZN market (paper)",
-    "ts": 1796761532.496378
-   },
-   {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 8:26 AM CT: 3 stocks open - AAPL, AMZN, COIN (paper)",
-    "ts": 1796826392.255972
+    "text": "Exit manager checked the book Dec 9, 8:33 AM CT: 5 stocks open - AAPL, AMZN, COIN, F, MSTR (paper)",
+    "ts": 1796826783.022401
    },
    {
     "kind": "open",
-    "text": "OCO bracket on AAPL (gtc) - legs: sell limit, sell stop (paper)",
-    "ts": 1796826421.297742
+    "text": "OCO bracket on AMZN (gtc) - legs: sell_to_close AMZN261216C00260000 limit, sell_to_close AMZN261216C00260000 stop (paper)",
+    "ts": 1796826841.151116
    },
    {
     "kind": "open",
-    "text": "OCO bracket on AMD (gtc) - legs: sell_to_close AMD261216P00415000 limit, sell_to_close AMD261216P00415000 stop (paper)",
-    "ts": 1796826454.709002
+    "text": "OCO bracket on COIN (gtc) - legs: buy_to_cover limit, buy_to_cover stop (paper)",
+    "ts": 1796826849.472991
    },
    {
     "kind": "open",
-    "text": "OCO bracket on AMD (gtc) - legs: sell_to_close AMD261216P00420000 limit, sell_to_close AMD261216P00420000 stop (paper)",
-    "ts": 1796826467.430899
+    "text": "OCO bracket on COIN (gtc) - legs: sell_to_close COIN261218P00096000 limit, sell_to_close COIN261218P00096000 stop (paper)",
+    "ts": 1796826860.855427
    },
    {
     "kind": "open",
-    "text": "OCO bracket on AMZN (gtc) - legs: sell limit, sell stop (paper)",
-    "ts": 1796826479.202352
+    "text": "OCO bracket on F (gtc) - legs: buy_to_cover limit, buy_to_cover stop (paper)",
+    "ts": 1796826869.031851
+   },
+   {
+    "kind": "open",
+    "text": "OCO bracket on F (gtc) - legs: sell_to_close F261218P00011670 limit, sell_to_close F261218P00011670 stop (paper)",
+    "ts": 1796826878.463126
+   },
+   {
+    "kind": "open",
+    "text": "OCO bracket on MSFT (gtc) - legs: sell_to_close MSFT261216C00477500 limit, sell_to_close MSFT261216C00477500 stop (paper)",
+    "ts": 1796826891.725908
+   },
+   {
+    "kind": "open",
+    "text": "OCO bracket on MSTR (gtc) - legs: buy_to_cover limit, buy_to_cover stop (paper)",
+    "ts": 1796826900.278277
    }
   ],
   "losses": 0,
@@ -289,6 +303,17 @@
     "qty": 1,
     "side": "sell_short",
     "symbol": "COIN"
+   },
+   {
+    "bot": "CrossSwing",
+    "qty": 1,
+    "side": "sell_short",
+    "symbol": "F"
+   },
+   {
+    "bot": "CrossSwing",
+    "side": "sell_short",
+    "symbol": "MSTR"
    }
   ],
   "trading_mode": "PAPER",
