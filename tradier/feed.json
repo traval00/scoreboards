@@ -130,26 +130,8 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796832140,
+  "heartbeat_ts": 1796832260,
   "last_events": [
-   {
-    "bot": "VwapBot",
-    "kind": "open",
-    "text": "buy_to_open 1 PLTR261218C00185000 limit @ 6.78 (paper)",
-    "ts": 1796754518.86791
-   },
-   {
-    "bot": "MoverBot",
-    "kind": "open",
-    "text": "buy_to_open 1 MSFT261216C00472500 limit @ 11.07 (paper)",
-    "ts": 1796754562.296724
-   },
-   {
-    "bot": "VwapBot",
-    "kind": "open",
-    "text": "buy_to_open 1 AMD261216P00420000 limit @ 21.98 (paper)",
-    "ts": 1796761547.492742
-   },
    {
     "bot": "MoverBot",
     "kind": "open",
@@ -178,6 +160,24 @@
     "kind": "check",
     "text": "Exit manager checked the book Dec 9, 9:57 AM CT: 7 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, F261",
     "ts": 1796831840.19296
+   },
+   {
+    "bot": "VwapBot",
+    "kind": "open",
+    "text": "sell_to_close 1 AMD261216P00415000 market (paper)",
+    "ts": 1796832200.9601
+   },
+   {
+    "bot": "VwapBot",
+    "kind": "open",
+    "text": "sell_to_close 1 AMD261216P00420000 market (paper)",
+    "ts": 1796832216.955639
+   },
+   {
+    "bot": "VwapBot",
+    "kind": "open",
+    "text": "sell_to_close 1 AMZN261216C00260000 market (paper)",
+    "ts": 1796832260.57611
    }
   ],
   "mode": "PAPER",
@@ -240,23 +240,8 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796832140,
+  "heartbeat_ts": 1796832260,
   "last_events": [
-   {
-    "kind": "open",
-    "text": "OCO bracket on AMD (gtc) - legs: sell_to_close AMD261216P00415000 limit, sell_to_close AMD261216P00415000 stop (paper)",
-    "ts": 1796827140.20938
-   },
-   {
-    "kind": "open",
-    "text": "OCO bracket on AMD (gtc) - legs: sell_to_close AMD261216P00420000 limit, sell_to_close AMD261216P00420000 stop (paper)",
-    "ts": 1796827151.666646
-   },
-   {
-    "kind": "open",
-    "text": "OCO bracket on AMZN (gtc) - legs: sell limit, sell stop (paper)",
-    "ts": 1796827159.268453
-   },
    {
     "kind": "open",
     "text": "OCO bracket on AAPL (gtc) - legs: sell limit, sell stop (paper)",
@@ -281,25 +266,35 @@
     "kind": "check",
     "text": "Exit manager checked the book Dec 9, 9:57 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
     "ts": 1796831840.19296
+   },
+   {
+    "kind": "open",
+    "text": "sell 1 AAPL market (paper)",
+    "ts": 1796832184.320936
+   },
+   {
+    "kind": "open",
+    "text": "sell 1 AMGN market (paper)",
+    "ts": 1796832235.283142
+   },
+   {
+    "kind": "open",
+    "text": "sell 2 AMZN market (paper)",
+    "ts": 1796832249.020776
    }
   ],
   "mode": "PAPER",
   "open_positions": [
    {
     "bot": "CrossSwing",
-    "qty": 1,
-    "side": "buy",
     "symbol": "AAPL"
    },
    {
     "bot": "CrossSwing",
-    "qty": 1,
-    "side": "buy",
     "symbol": "AMGN"
    },
    {
     "bot": "CrossSwing",
-    "side": "buy",
     "symbol": "AMZN"
    },
    {
