@@ -130,7 +130,7 @@
    }
   ],
   "closed": 1,
-  "heartbeat_ts": 1796827159,
+  "heartbeat_ts": 1796827251,
   "last_events": [
    {
     "bot": "VwapBot",
@@ -176,8 +176,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 8:38 AM CT: 9 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, COIN",
-    "ts": 1796827085.313775
+    "text": "Exit manager checked the book Dec 9, 8:40 AM CT: 9 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, COIN",
+    "ts": 1796827209.930269
    }
   ],
   "mode": "PAPER",
@@ -250,7 +250,7 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796827159,
+  "heartbeat_ts": 1796827251,
   "last_events": [
    {
     "kind": "open",
@@ -266,11 +266,6 @@
     "kind": "open",
     "text": "OCO bracket on UNH (gtc) - legs: buy_to_cover limit, buy_to_cover stop (paper)",
     "ts": 1796826992.16068
-   },
-   {
-    "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 8:38 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
-    "ts": 1796827085.313775
    },
    {
     "kind": "open",
@@ -291,6 +286,11 @@
     "kind": "open",
     "text": "OCO bracket on AMZN (gtc) - legs: sell limit, sell stop (paper)",
     "ts": 1796827159.268453
+   },
+   {
+    "kind": "check",
+    "text": "Exit manager checked the book Dec 9, 8:40 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
+    "ts": 1796827209.930269
    }
   ],
   "mode": "PAPER",
