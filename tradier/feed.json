@@ -102,7 +102,7 @@
     "verdict": "TOO FEW TRADES"
    }
   ],
-  "time_ct": "2026-12-09 09:27",
+  "time_ct": "2026-12-09 09:29",
   "venue": "SANDBOX"
  },
  "options": {
@@ -130,7 +130,7 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796830030,
+  "heartbeat_ts": 1796830169,
   "last_events": [
    {
     "bot": "VwapBot",
@@ -176,8 +176,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 9:26 AM CT: 7 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, F261",
-    "ts": 1796830001.112779
+    "text": "Exit manager checked the book Dec 9, 9:28 AM CT: 7 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, F261",
+    "ts": 1796830134.410353
    }
   ],
   "mode": "PAPER",
@@ -240,7 +240,7 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796830030,
+  "heartbeat_ts": 1796830169,
   "last_events": [
    {
     "kind": "open",
@@ -279,8 +279,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 9:26 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
-    "ts": 1796830001.112779
+    "text": "Exit manager checked the book Dec 9, 9:28 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
+    "ts": 1796830134.410353
    }
   ],
   "mode": "PAPER",
