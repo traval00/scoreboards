@@ -19,10 +19,10 @@
     "name": "Cross",
     "open_paper": 0,
     "open_shadow": 0,
-    "scanned": null,
-    "setups": null,
-    "signals": null,
-    "status": "WATCHING",
+    "scanned": 57,
+    "setups": 0,
+    "signals": 0,
+    "status": "SCANNING",
     "system": "options",
     "verdict": "TOO FEW TRADES"
    },
@@ -34,10 +34,10 @@
     "name": "Mover",
     "open_paper": 0,
     "open_shadow": 0,
-    "scanned": null,
-    "setups": null,
-    "signals": null,
-    "status": "WATCHING",
+    "scanned": 57,
+    "setups": 0,
+    "signals": 0,
+    "status": "SCANNING",
     "system": "options",
     "verdict": "TOO FEW TRADES"
    },
@@ -49,10 +49,10 @@
     "name": "Orb",
     "open_paper": 0,
     "open_shadow": 0,
-    "scanned": null,
-    "setups": null,
-    "signals": null,
-    "status": "WATCHING",
+    "scanned": 57,
+    "setups": 0,
+    "signals": 0,
+    "status": "SCANNING",
     "system": "options",
     "verdict": "TOO FEW TRADES"
    },
@@ -64,10 +64,10 @@
     "name": "Vwap",
     "open_paper": 0,
     "open_shadow": 0,
-    "scanned": null,
-    "setups": null,
-    "signals": null,
-    "status": "WATCHING",
+    "scanned": 57,
+    "setups": 0,
+    "signals": 0,
+    "status": "SCANNING",
     "system": "options",
     "verdict": "TOO FEW TRADES"
    },
@@ -79,10 +79,10 @@
     "name": "CrossSwing",
     "open_paper": 0,
     "open_shadow": 0,
-    "scanned": null,
-    "setups": null,
-    "signals": null,
-    "status": "WATCHING",
+    "scanned": 57,
+    "setups": 0,
+    "signals": 0,
+    "status": "SCANNING",
     "system": "swing",
     "verdict": "TOO FEW TRADES"
    },
@@ -94,15 +94,15 @@
     "name": "MoverSwing",
     "open_paper": 0,
     "open_shadow": 0,
-    "scanned": null,
-    "setups": null,
-    "signals": null,
-    "status": "WATCHING",
+    "scanned": 57,
+    "setups": 0,
+    "signals": 0,
+    "status": "SCANNING",
     "system": "swing",
     "verdict": "TOO FEW TRADES"
    }
   ],
-  "time_ct": "2026-12-09 08:27",
+  "time_ct": "2026-12-09 08:48",
   "venue": "SANDBOX"
  },
  "options": {
@@ -129,8 +129,8 @@
     "wins": 0
    }
   ],
-  "closed": 2,
-  "heartbeat_ts": 1796827559,
+  "closed": 3,
+  "heartbeat_ts": 1796827675,
   "last_events": [
    {
     "bot": "VwapBot",
@@ -176,8 +176,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 8:45 AM CT: 9 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, COIN",
-    "ts": 1796827524.736254
+    "text": "Exit manager checked the book Dec 9, 8:47 AM CT: 7 option contracts open - AMD261216P00415000, AMD261216P00420000, AMZN261216C00260000, F261",
+    "ts": 1796827644.352085
    }
   ],
   "mode": "PAPER",
@@ -201,20 +201,10 @@
     "symbol": "AMZN261216C00260000"
    },
    {
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "COIN261218P00096000"
-   },
-   {
     "bot": "MoverBot",
     "qty": 1,
     "side": "buy_to_open",
     "symbol": "F261218P00011670"
-   },
-   {
-    "qty": 1,
-    "side": "buy_to_open",
-    "symbol": "MSTR261218P00061000"
    },
    {
     "bot": "VwapBot",
@@ -250,7 +240,7 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796827559,
+  "heartbeat_ts": 1796827675,
   "last_events": [
    {
     "kind": "open",
@@ -289,8 +279,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 8:45 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
-    "ts": 1796827524.736254
+    "text": "Exit manager checked the book Dec 9, 8:47 AM CT: 8 stocks open - AAPL, AMGN, AMZN, F, PLTR, TSLA, UBER, UNH (paper)",
+    "ts": 1796827644.352085
    }
   ],
   "mode": "PAPER",
