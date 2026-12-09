@@ -2,7 +2,7 @@
  "options": {
   "bot": "Tradier options",
   "closed": 0,
-  "heartbeat_ts": 1796817980,
+  "heartbeat_ts": 1796821581,
   "last_events": [
    {
     "kind": "check",
@@ -55,7 +55,7 @@
  "swing": {
   "bot": "Tradier swing",
   "closed": 0,
-  "heartbeat_ts": 1796817980,
+  "heartbeat_ts": 1796821581,
   "last_events": [
    {
     "kind": "open",
