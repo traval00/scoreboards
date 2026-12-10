@@ -130,7 +130,7 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796913179,
+  "heartbeat_ts": 1796914804,
   "lane": "ON",
   "last_events": [
    {
@@ -194,7 +194,81 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796913179,
+  "closed_trades": [
+   {
+    "closed_ts": "2026-12-09T16:04:32.703662+00:00",
+    "direction": "SHORT",
+    "entry": 11.805,
+    "exit": 11.7,
+    "pnl": 0.11,
+    "qty": 1.0,
+    "symbol": "F"
+   },
+   {
+    "closed_ts": "2026-12-09T16:04:09.020776+00:00",
+    "direction": "LONG",
+    "entry": 260.5299,
+    "exit": 259.15,
+    "pnl": -1.38,
+    "qty": 1.0,
+    "symbol": "AMZN"
+   },
+   {
+    "closed_ts": "2026-12-09T16:04:09.020776+00:00",
+    "direction": "LONG",
+    "entry": 260.33,
+    "exit": 259.15,
+    "pnl": -1.18,
+    "qty": 1.0,
+    "symbol": "AMZN"
+   },
+   {
+    "closed_ts": "2026-12-09T16:03:55.283142+00:00",
+    "direction": "LONG",
+    "entry": 482.32,
+    "exit": 482.14385,
+    "pnl": -0.18,
+    "qty": 1.0,
+    "symbol": "AMGN"
+   },
+   {
+    "closed_ts": "2026-12-09T16:03:04.320936+00:00",
+    "direction": "LONG",
+    "entry": 350.87,
+    "exit": 352.2,
+    "pnl": 1.33,
+    "qty": 1.0,
+    "symbol": "AAPL"
+   },
+   {
+    "closed_ts": "2026-12-09T14:34:58.850Z",
+    "direction": "SHORT",
+    "entry": 61.96,
+    "exit": 67.77,
+    "pnl": -5.81,
+    "qty": 1.0,
+    "symbol": "MSTR"
+   },
+   {
+    "closed_ts": "2026-12-09T14:34:58.850Z",
+    "direction": "SHORT",
+    "entry": 61.14,
+    "exit": 67.77,
+    "pnl": -6.63,
+    "qty": 1.0,
+    "symbol": "MSTR"
+   },
+   {
+    "closed_ts": "2026-12-09T14:34:08.010Z",
+    "direction": "SHORT",
+    "entry": 95.4199,
+    "exit": 103.2,
+    "pnl": -7.78,
+    "qty": 1.0,
+    "symbol": "COIN"
+   }
+  ],
+  "heartbeat_ts": 1796914804,
   "lane": "ON",
   "last_events": [
    {
@@ -236,23 +310,29 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 8:32 AM CT: 2 stocks open - ADBE, MSFT (paper)",
-    "ts": 1796913171.607274
+    "text": "Exit manager checked the book Dec 10, 8:59 AM CT: 2 stocks open - ADBE, MSFT (paper)",
+    "ts": 1796914773.68049
    }
   ],
   "mode": "PAPER",
   "open_positions": [
    {
     "bot": "CrossSwing",
+    "entry": 209.99,
     "qty": 1,
     "side": "sell_short",
-    "symbol": "ADBE"
+    "stop": 220.72,
+    "symbol": "ADBE",
+    "take": 189.19
    },
    {
     "bot": "CrossSwing",
+    "entry": 458.14,
     "qty": 1,
     "side": "sell_short",
-    "symbol": "MSFT"
+    "stop": 480.91,
+    "symbol": "MSFT",
+    "take": 412.21
    }
   ],
   "trading_mode": "PAPER",
