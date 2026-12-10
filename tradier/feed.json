@@ -127,7 +127,7 @@
    }
   ],
   "closed": 4,
-  "heartbeat_ts": 1796915679,
+  "heartbeat_ts": 1796915822,
   "lane": "ON",
   "last_events": [
    {
@@ -312,7 +312,7 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796915679,
+  "heartbeat_ts": 1796915822,
   "lane": "ON",
   "last_events": [
    {
@@ -356,8 +356,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 9:13 AM CT: 4 stocks open - ADBE, AVGO261218C00355000 / AVGO261218C00360000, INTC, MSFT (paper)",
-    "ts": 1796915587.769638
+    "text": "Exit manager checked the book Dec 10, 9:16 AM CT: 4 stocks open - ADBE, INTC, MSFT, MSTR261218P00067000 / MSTR261218P00062000 (paper)",
+    "ts": 1796915805.679276
    }
   ],
   "mode": "PAPER",
@@ -370,9 +370,6 @@
     "stop": 220.72,
     "symbol": "ADBE",
     "take": 189.19
-   },
-   {
-    "symbol": "AVGO261218C00355000 / AVGO261218C00360000"
    },
    {
     "bot": "CrossSwing",
@@ -391,6 +388,9 @@
     "stop": 480.91,
     "symbol": "MSFT",
     "take": 412.21
+   },
+   {
+    "symbol": "MSTR261218P00067000 / MSTR261218P00062000"
    }
   ],
   "trading_mode": "PAPER",
