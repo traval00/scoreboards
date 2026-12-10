@@ -113,7 +113,7 @@
     "status": "SHADOW"
    },
    {
-    "closed": 1,
+    "closed": 2,
     "name": "MoverBot",
     "status": "PAPER"
    },
@@ -122,49 +122,25 @@
     "status": "SHADOW"
    },
    {
-    "closed": 0,
-    "losses": 0,
     "name": "VwapBot",
-    "status": "PAPER",
-    "wins": 0
+    "status": "SHADOW"
    }
   ],
-  "closed": 3,
-  "heartbeat_ts": 1796915404,
+  "closed": 4,
+  "heartbeat_ts": 1796915679,
   "lane": "ON",
   "last_events": [
    {
-    "bot": "VwapBot",
-    "kind": "open",
-    "text": "sell_to_close 1 AMD261216P00415000 market (paper)",
-    "ts": 1796832200.9601
-   },
-   {
-    "bot": "VwapBot",
-    "kind": "open",
-    "text": "sell_to_close 1 AMD261216P00420000 market (paper)",
-    "ts": 1796832216.955639
-   },
-   {
-    "bot": "VwapBot",
-    "kind": "open",
-    "text": "sell_to_close 1 AMZN261216C00260000 market (paper)",
-    "ts": 1796832260.57611
-   },
-   {
-    "bot": "MoverBot",
     "kind": "open",
     "text": "sell_to_close 1 F261218P00011670 market (paper)",
     "ts": 1796832285.647422
    },
    {
-    "bot": "VwapBot",
     "kind": "open",
     "text": "sell_to_close 1 PLTR261218C00182500 market (paper)",
     "ts": 1796832308.427111
    },
    {
-    "bot": "VwapBot",
     "kind": "open",
     "text": "sell_to_close 2 PLTR261218C00185000 market (paper)",
     "ts": 1796832321.539438
@@ -173,6 +149,21 @@
     "kind": "open",
     "text": "sell_to_close 1 TSLA261216P00355000 market (paper)",
     "ts": 1796832346.059013
+   },
+   {
+    "kind": "open",
+    "text": "debit spread x1 on AVGO @ net debit 2.5 - legs: buy_to_open AVGO261218C00355000, sell_to_open AVGO261218C00360000 (paper)",
+    "ts": 1796915578.391905
+   },
+   {
+    "kind": "open",
+    "text": "debit spread x1 on MSTR @ net debit 1.94 - legs: buy_to_open MSTR261218P00067000, sell_to_open MSTR261218P00062000 (paper)",
+    "ts": 1796915597.475834
+   },
+   {
+    "kind": "open",
+    "text": "close spread x1.0 on AVGO @ net credit 0.75 - legs: sell_to_close AVGO261218C00355000, buy_to_close AVGO261218C00360000 (paper)",
+    "ts": 1796915679.590987
    }
   ],
   "mode": "PAPER",
@@ -195,6 +186,42 @@
   ],
   "closed": 2,
   "closed_trades": [
+   {
+    "closed_ts": "2026-12-09T16:06:10.558392+00:00",
+    "direction": "SHORT",
+    "entry": 359.015,
+    "exit": 359.625,
+    "pnl": -0.61,
+    "qty": 1.0,
+    "symbol": "UNH"
+   },
+   {
+    "closed_ts": "2026-12-09T16:05:56.879240+00:00",
+    "direction": "SHORT",
+    "entry": 62.245,
+    "exit": 62.325,
+    "pnl": -0.08,
+    "qty": 1.0,
+    "symbol": "UBER"
+   },
+   {
+    "closed_ts": "2026-12-09T16:05:34.772500+00:00",
+    "direction": "SHORT",
+    "entry": 359.29,
+    "exit": 359.05,
+    "pnl": 0.24,
+    "qty": 1.0,
+    "symbol": "TSLA"
+   },
+   {
+    "closed_ts": "2026-12-09T16:04:55.956417+00:00",
+    "direction": "LONG",
+    "entry": 183.57,
+    "exit": 187.45,
+    "pnl": 3.88,
+    "qty": 1.0,
+    "symbol": "PLTR"
+   },
    {
     "closed_ts": "2026-12-09T16:04:32.703662+00:00",
     "direction": "SHORT",
@@ -278,30 +305,16 @@
    },
    {
     "direction": "SHORT",
+    "entry": 55.89,
     "order_id": 79600,
     "score": 90,
     "symbol": "INTC",
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796915404,
+  "heartbeat_ts": 1796915679,
   "lane": "ON",
   "last_events": [
-   {
-    "kind": "open",
-    "text": "buy_to_cover 1 TSLA market (paper)",
-    "ts": 1796832334.7725
-   },
-   {
-    "kind": "open",
-    "text": "buy_to_cover 1 UBER market (paper)",
-    "ts": 1796832356.87924
-   },
-   {
-    "kind": "open",
-    "text": "buy_to_cover 1 UNH market (paper)",
-    "ts": 1796832370.558392
-   },
    {
     "bot": "CrossSwing",
     "kind": "open",
@@ -325,9 +338,26 @@
     "ts": 1796839295.230539
    },
    {
+    "bot": "CrossSwing",
+    "kind": "open",
+    "text": "sell_short 1 GLD market (paper)",
+    "ts": 1796915544.355578
+   },
+   {
+    "bot": "CrossSwing",
+    "kind": "open",
+    "text": "sell_short 1 INTC market (paper)",
+    "ts": 1796915552.809854
+   },
+   {
+    "kind": "open",
+    "text": "OCO bracket on INTC (gtc) - legs: buy_to_cover limit, buy_to_cover stop (paper)",
+    "ts": 1796915577.50318
+   },
+   {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 9:09 AM CT: 2 stocks open - ADBE, MSFT (paper)",
-    "ts": 1796915386.17394
+    "text": "Exit manager checked the book Dec 10, 9:13 AM CT: 4 stocks open - ADBE, AVGO261218C00355000 / AVGO261218C00360000, INTC, MSFT (paper)",
+    "ts": 1796915587.769638
    }
   ],
   "mode": "PAPER",
@@ -340,6 +370,18 @@
     "stop": 220.72,
     "symbol": "ADBE",
     "take": 189.19
+   },
+   {
+    "symbol": "AVGO261218C00355000 / AVGO261218C00360000"
+   },
+   {
+    "bot": "CrossSwing",
+    "entry": 55.89,
+    "qty": 1,
+    "side": "sell_short",
+    "stop": 58.23,
+    "symbol": "INTC",
+    "take": 49.92
    },
    {
     "bot": "CrossSwing",
