@@ -113,7 +113,7 @@
     "status": "SHADOW"
    },
    {
-    "closed": 1,
+    "closed": 2,
     "name": "MoverBot",
     "status": "PAPER"
    },
@@ -129,15 +129,10 @@
     "wins": 0
    }
   ],
-  "closed": 4,
-  "heartbeat_ts": 1796921514,
+  "closed": 5,
+  "heartbeat_ts": 1796921655,
   "lane": "ON",
   "last_events": [
-   {
-    "kind": "open",
-    "text": "sell_to_close 1 PLTR261218C00182500 market (paper)",
-    "ts": 1796832308.427111
-   },
    {
     "kind": "open",
     "text": "sell_to_close 2 PLTR261218C00185000 market (paper)",
@@ -168,6 +163,11 @@
     "kind": "open",
     "text": "debit spread x1 on CAT @ net debit 2.1 - legs: buy_to_open CAT261218P00527500, sell_to_open CAT261218P00522500 (paper)",
     "ts": 1796921068.176606
+   },
+   {
+    "kind": "open",
+    "text": "close spread x1.0 on CAT @ net credit 0.85 - legs: sell_to_close CAT261218P00527500, buy_to_close CAT261218P00522500 (paper)",
+    "ts": 1796921603.968664
    }
   ],
   "mode": "PAPER",
@@ -316,7 +316,7 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796921514,
+  "heartbeat_ts": 1796921655,
   "lane": "ON",
   "last_events": [
    {
@@ -360,8 +360,8 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 10:51 AM CT: 5 stocks open - ADBE, CAT261218P00527500 / CAT261218P00522500, INTC, MSFT, MSTR261218P000",
-    "ts": 1796921492.92764
+    "text": "Exit manager checked the book Dec 10, 10:53 AM CT: 4 stocks open - ADBE, INTC, MSFT, MSTR261218P00067000 / MSTR261218P00062000 (paper)",
+    "ts": 1796921637.56174
    }
   ],
   "mode": "PAPER",
@@ -374,9 +374,6 @@
     "stop": 220.72,
     "symbol": "ADBE",
     "take": 189.19
-   },
-   {
-    "symbol": "CAT261218P00527500 / CAT261218P00522500"
    },
    {
     "bot": "CrossSwing",
