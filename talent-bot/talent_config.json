@@ -1,0 +1,118 @@
+{
+  "_readme": "LOGIQ Talent Scout settings. Plain JSON - edit with Notepad. Keep the commas and quotes. If you break it, the bot says so in plain English and uses its built-in defaults. Nothing here is a password or key; the bot needs none.",
+  "user_agent": "LOGIQ-TalentBot/1.0 (read-only public lookup; contact: LOGIQ Investment Group LLC)",
+  "timeout_seconds": 12,
+
+  "github": {
+    "enabled": true,
+    "_note": "GitHub allows about 10 searches a minute and 60 profile lookups an hour without a login. The bot paces itself and rotates through these queries a few at a time, so run it a few times a day instead of all at once.",
+    "queries": [
+      "location:Kentucky cybersecurity",
+      "location:Kentucky pentest",
+      "location:Kentucky infosec",
+      "location:Kentucky security analyst",
+      "location:Louisville security",
+      "location:Lexington security",
+      "location:Kentucky SOC SIEM",
+      "location:Kentucky OSCP",
+      "location:Kentucky Security+",
+      "location:Kentucky CISSP",
+      "location:Tennessee cybersecurity",
+      "location:Ohio cybersecurity",
+      "location:Indiana cybersecurity",
+      "location:Clarksville security",
+      "location:Nashville pentest"
+    ],
+    "queries_per_run": 5,
+    "results_per_query": 10,
+    "max_profiles_per_run": 25,
+    "pause_seconds_between_searches": 7,
+    "pause_seconds_between_profiles": 1
+  },
+
+  "reddit": {
+    "enabled": true,
+    "_note": "Read-only public feeds. mode 'forhire' = every [For Hire] post in a for-hire board. mode 'intent' = only posts that say they are available for contract/freelance/1099 AND are about security or IT. Reddit sometimes refuses automated reads; if so the bot says so and moves on.",
+    "feeds": [
+      {"subreddit": "forhire", "mode": "forhire"},
+      {"subreddit": "cybersecurity", "mode": "intent"},
+      {"subreddit": "sysadmin", "mode": "intent"}
+    ],
+    "posts_per_feed": 50,
+    "pause_seconds_between_feeds": 3
+  },
+
+  "thresholds": {
+    "keep_score": 25,
+    "sync_score": 40
+  },
+
+  "score_weights": {
+    "lanes": 35,
+    "certs": 25,
+    "location": 20,
+    "contact": 15,
+    "availability": 5
+  },
+
+  "lanes": {
+    "Vulnerability / Perimeter Check": {
+      "role": "pen tester",
+      "keywords": ["vulnerability", "vulnerabilities", "pentest", "pen test", "pentester", "penetration test", "penetration testing", "nessus", "nmap", "burp", "perimeter", "red team", "redteam", "bug bounty", "appsec", "ethical hacker", "ethical hacking", "offensive security"]
+    },
+    "Phishing / Awareness": {
+      "role": "GRC",
+      "keywords": ["phishing", "security awareness", "awareness training", "social engineering", "knowbe4", "gophish"]
+    },
+    "M365 / Endpoint Hardening": {
+      "role": "SOC",
+      "keywords": ["microsoft 365", "m365", "office 365", "o365", "intune", "defender", "entra", "azure ad", "endpoint", "conditional access", "hardening", "cis benchmark", "group policy", "mdm"]
+    },
+    "SOC / SIEM Monitoring": {
+      "role": "SOC",
+      "keywords": ["soc", "siem", "splunk", "sentinel", "qradar", "elastic", "incident response", "threat hunting", "threat hunter", "edr", "crowdstrike", "detection engineering", "blue team", "dfir", "forensics", "security analyst", "security operations"]
+    },
+    "GRC / Compliance": {
+      "role": "GRC",
+      "keywords": ["grc", "compliance", "nist", "cmmc", "iso 27001", "soc 2", "risk assessment", "fedramp", "hipaa", "audit", "auditor", "risk management", "security policy"]
+    }
+  },
+  "red_team_words": ["red team", "redteam", "red teamer", "adversary emulation", "offensive security"],
+  "general_cyber_words": ["cybersecurity", "cyber security", "cyber", "infosec", "information security", "security engineer", "security analyst", "security consultant", "security professional", "security"],
+  "it_words": ["it support", "sysadmin", "system administrator", "systems administrator", "network engineer", "network administrator", "helpdesk", "help desk", "managed services", "msp", "networking", "network"],
+  "entry_level_words": ["student", "aspiring", "learning", "enthusiast", "beginner", "intern", "bootcamp"],
+
+  "cert_points": {
+    "OSCP": 12,
+    "OSEP": 12,
+    "OSWE": 11,
+    "CISSP": 10,
+    "Security+": 8,
+    "CEH": 6,
+    "CySA+": 6,
+    "PenTest+": 6,
+    "AZ-500": 6,
+    "SC-200": 5,
+    "AWS Security": 6,
+    "CISM": 6,
+    "GPEN": 6,
+    "GCIH": 6,
+    "Network+": 3
+  },
+
+  "location_points": {
+    "kentucky": 20,
+    "bordering_state": 14,
+    "other_us": 9,
+    "remote_or_unclear_country": 6
+  },
+  "kentucky_cities": ["louisville", "lexington", "bowling green", "owensboro", "madisonville", "paducah", "hopkinsville", "elizabethtown", "fort knox", "fort campbell", "covington", "frankfort", "henderson", "murray", "richmond, ky", "florence, ky", "northern kentucky"],
+  "bordering_states": ["tennessee", "ohio", "indiana", "illinois", "missouri", "west virginia", "virginia"],
+  "bordering_abbrev": ["tn", "oh", "in", "il", "mo", "wv", "va"],
+
+  "outreach": {
+    "sender_name": "Travell Evans",
+    "company": "LOGIQ Investment Group LLC",
+    "reply_note": "Reply here, or tell me to stop and I will."
+  }
+}

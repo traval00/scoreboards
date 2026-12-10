@@ -1,0 +1,69 @@
+LOGIQ TALENT SCOUT BOT v1 - START HERE (Traval and Ariel)
+
+WHAT IT IS
+  A helper for the LOGIQ micro-purchase machine. It finds REAL, public
+  cybersecurity people, scores them 0-100, makes a screening card with the
+  official cert-check links, drafts a short intro, and puts the good ones in
+  the Growth Machine talent queue (start_logiq.bat -> menu 41 "list talent").
+
+WHAT IT NEVER DOES
+  Send anything. Log in anywhere. Open LinkedIn. Make up a person. Ask for an
+  SSN, EIN, password or key. Claim LOGIQ is Active, SAM-registered or HUBZone.
+  It only reads public pages and writes drafts. Traval sends anything himself,
+  and only after Kentucky shows LOGIQ Active AND he says go.
+
+3 STEPS TO INSTALL AND RUN (Windows)
+  1. Copy these files INTO C:\LOGIQ\microbuy_v1_1\ (next to start_logiq.bat):
+       talent_bot.py, talent_config.json, start_talent_bot.bat,
+       run_talent_tests.bat, TALENT_BOT_START_HERE.txt
+     and put tests\test_talent_bot.py inside the existing tests folder.
+     (Or just unzip the whole zip on top of that folder - it only ADDS files.)
+  2. Double-click run_talent_tests.bat. Every test should say OK. That also
+     proves the old LOGIQ tests still pass.
+  3. Double-click start_talent_bot.bat and pick from the menu.
+     Python 3 is the only thing needed (no pip installs, no accounts).
+
+THE MENU
+  1  Scout public talent now   GitHub profiles + Reddit [For Hire] posts.
+  2  View scored bench         Best first. Score 40+ = worth a call.
+  3  Sync to growth machine    Adds approved / 40+ people as status "found".
+  4  Cert-check cards + drafts Saved in talent_bot_data\cards and \drafts.
+  5  Manual add                Type one person, or type PASTE for many lines:
+                               Name | URL | skills | certs | location | email
+  6  Export browser report     Opens as talent_bench_report.html.
+  7  Self-test
+  8  Approve / reject          Rejected people never come back.
+  (CSV: python talent_bot.py import-csv people.csv  with columns
+   name,url,skills,certs,location,email,years,clearance,notes)
+
+DAILY FLOW FOR ARIEL
+  Scout (1) -> look at the bench (2) -> approve or reject (8) ->
+  Sync (3) -> in start_logiq menu 41 use "list talent".
+  For each person: open their card (4) and verify every cert on the ISSUER's
+  own site. CompTIA needs the person's verification code; ISC2 needs last
+  name + member ID; OffSec uses the QR/Accredible link or their OSID. Then
+  run the 7-item checklist in the growth machine. A cert in a bio is only a
+  CLAIM until it is checked there.
+  LinkedIn: browse by hand like a normal person, then add what you SEE with
+  option 5. The bot never touches LinkedIn.
+
+HOW SCORING WORKS (change it in talent_config.json)
+  Up to 35 service-lane fit (vulnerability check, phishing/awareness, M365
+  hardening, SOC/SIEM, GRC) + 25 public certs + 20 location (Kentucky best,
+  then TN/OH/IN/IL/MO/WV/VA, then US) + 15 public contact route + 5 says
+  they're available for contract. Student/"aspiring" bios lose 10 points
+  because the staffing plan wants 3-5+ years.
+
+THINGS TO KNOW
+  * GitHub allows about 60 profile reads an hour without a login. The bot
+    paces itself and rotates through its searches - run it a few times a day.
+  * Reddit sometimes refuses automated reads (especially from servers or busy
+    times). If so it says so and moves on; nothing is invented.
+  * Years and clearance are saved ONLY if the person's own public text says
+    so; otherwise years = 0 (unknown) and clearance = none (not stated).
+  * Your data lives in talent_bot_data\ (bench.json, cards, drafts, report).
+  * If a file is "busy" (Excel/OneDrive), the bot retries 10 times and then
+    tells you plainly. Nothing is lost.
+  * Keep it out of OneDrive, same as the rest of LOGIQ.
+
+IF SOMETHING LOOKS WRONG: stop and tell Traval.
