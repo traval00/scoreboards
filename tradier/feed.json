@@ -130,7 +130,7 @@
    }
   ],
   "closed": 4,
-  "heartbeat_ts": 1796921233,
+  "heartbeat_ts": 1796921393,
   "lane": "ON",
   "last_events": [
    {
@@ -316,7 +316,7 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796921233,
+  "heartbeat_ts": 1796921393,
   "lane": "ON",
   "last_events": [
    {
@@ -360,44 +360,14 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 10:46 AM CT: 5 stocks open - ADBE, CAT261218P00527500 / CAT261218P00522500, INTC, MSFT, MSTR261218P000",
-    "ts": 1796921214.28584
+    "text": "Exit manager checked the book Dec 10, 10:49 AM CT: 1 stocks open - CAT261218P00527500 / CAT261218P00522500 (paper)",
+    "ts": 1796921374.058509
    }
   ],
   "mode": "PAPER",
   "open_positions": [
    {
-    "bot": "CrossSwing",
-    "entry": 209.99,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 220.72,
-    "symbol": "ADBE",
-    "take": 189.19
-   },
-   {
     "symbol": "CAT261218P00527500 / CAT261218P00522500"
-   },
-   {
-    "bot": "CrossSwing",
-    "entry": 55.89,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 58.23,
-    "symbol": "INTC",
-    "take": 49.92
-   },
-   {
-    "bot": "CrossSwing",
-    "entry": 458.14,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 480.91,
-    "symbol": "MSFT",
-    "take": 412.21
-   },
-   {
-    "symbol": "MSTR261218P00067000 / MSTR261218P00062000"
    }
   ],
   "trading_mode": "PAPER",
