@@ -113,7 +113,7 @@
     "status": "SHADOW"
    },
    {
-    "closed": 2,
+    "closed": 3,
     "name": "MoverBot",
     "status": "PAPER"
    },
@@ -126,15 +126,10 @@
     "status": "SHADOW"
    }
   ],
-  "closed": 5,
-  "heartbeat_ts": 1796934605,
+  "closed": 6,
+  "heartbeat_ts": 1796934858,
   "lane": "ON",
   "last_events": [
-   {
-    "kind": "open",
-    "text": "sell_to_close 2 PLTR261218C00185000 market (paper)",
-    "ts": 1796832321.539438
-   },
    {
     "kind": "open",
     "text": "sell_to_close 1 TSLA261216P00355000 market (paper)",
@@ -164,6 +159,11 @@
     "kind": "open",
     "text": "close spread x1.0 on CAT @ net credit 0.85 - legs: sell_to_close CAT261218P00527500, buy_to_close CAT261218P00522500 (paper)",
     "ts": 1796921603.968664
+   },
+   {
+    "kind": "open",
+    "text": "close spread x1.0 on MSTR @ net credit 2.43 - legs: sell_to_close MSTR261218P00067000, buy_to_close MSTR261218P00062000 (paper)",
+    "ts": 1796934645.531158
    }
   ],
   "mode": "PAPER",
@@ -175,7 +175,7 @@
   "bot": "Tradier swing",
   "bots": [
    {
-    "closed": 2,
+    "closed": 4,
     "name": "CrossSwing",
     "status": "PAPER"
    },
@@ -184,8 +184,62 @@
     "status": "SHADOW"
    }
   ],
-  "closed": 2,
+  "closed": 4,
   "closed_trades": [
+   {
+    "closed_ts": "2026-12-10T20:31:29.473Z",
+    "direction": "SHORT",
+    "entry": 458.51,
+    "exit": 441.9,
+    "pnl": 16.61,
+    "qty": 1.0,
+    "symbol": "MSFT"
+   },
+   {
+    "closed_ts": "2026-12-10T20:31:05.293Z",
+    "direction": "SHORT",
+    "entry": 210.3497,
+    "exit": 202.56,
+    "pnl": 7.79,
+    "qty": 1.0,
+    "symbol": "ADBE"
+   },
+   {
+    "closed_ts": "2026-12-09T16:06:10.558392+00:00",
+    "direction": "SHORT",
+    "entry": 359.015,
+    "exit": 359.625,
+    "pnl": -0.61,
+    "qty": 1.0,
+    "symbol": "UNH"
+   },
+   {
+    "closed_ts": "2026-12-09T16:05:56.879240+00:00",
+    "direction": "SHORT",
+    "entry": 62.245,
+    "exit": 62.325,
+    "pnl": -0.08,
+    "qty": 1.0,
+    "symbol": "UBER"
+   },
+   {
+    "closed_ts": "2026-12-09T16:05:34.772500+00:00",
+    "direction": "SHORT",
+    "entry": 359.29,
+    "exit": 359.05,
+    "pnl": 0.24,
+    "qty": 1.0,
+    "symbol": "TSLA"
+   },
+   {
+    "closed_ts": "2026-12-09T16:04:55.956417+00:00",
+    "direction": "LONG",
+    "entry": 183.57,
+    "exit": 187.45,
+    "pnl": 3.88,
+    "qty": 1.0,
+    "symbol": "PLTR"
+   },
    {
     "closed_ts": "2026-12-09T16:04:32.703662+00:00",
     "direction": "SHORT",
@@ -239,24 +293,6 @@
     "pnl": -5.81,
     "qty": 1.0,
     "symbol": "MSTR"
-   },
-   {
-    "closed_ts": "2026-12-09T14:34:58.850Z",
-    "direction": "SHORT",
-    "entry": 61.14,
-    "exit": 67.77,
-    "pnl": -6.63,
-    "qty": 1.0,
-    "symbol": "MSTR"
-   },
-   {
-    "closed_ts": "2026-12-09T14:34:08.010Z",
-    "direction": "SHORT",
-    "entry": 95.4199,
-    "exit": 103.2,
-    "pnl": -7.78,
-    "qty": 1.0,
-    "symbol": "COIN"
    }
   ],
   "entries_today": [
@@ -276,21 +312,9 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796934605,
+  "heartbeat_ts": 1796934858,
   "lane": "ON",
   "last_events": [
-   {
-    "bot": "CrossSwing",
-    "kind": "open",
-    "text": "sell_short 1 MSFT market (paper)",
-    "ts": 1796839247.747459
-   },
-   {
-    "bot": "CrossSwing",
-    "kind": "open",
-    "text": "sell_short 1 ADBE market (paper)",
-    "ts": 1796839261.534945
-   },
    {
     "kind": "open",
     "text": "OCO bracket on MSFT (gtc) - legs: buy_to_cover limit, buy_to_cover stop (paper)",
@@ -319,22 +343,23 @@
     "ts": 1796915577.50318
    },
    {
+    "kind": "open",
+    "text": "buy_to_cover 1.0 ADBE market (paper)",
+    "ts": 1796934667.012909
+   },
+   {
+    "kind": "open",
+    "text": "buy_to_cover 1.0 MSFT market (paper)",
+    "ts": 1796934691.226042
+   },
+   {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 2:29 PM CT: 4 stocks open - ADBE, INTC, MSFT, MSTR261218P00067000 / MSTR261218P00062000 (paper)",
-    "ts": 1796934577.881302
+    "text": "Exit manager checked the book Dec 10, 2:34 PM CT: 1 stocks open - INTC (paper)",
+    "ts": 1796934850.808126
    }
   ],
   "mode": "PAPER",
   "open_positions": [
-   {
-    "bot": "CrossSwing",
-    "entry": 209.99,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 220.72,
-    "symbol": "ADBE",
-    "take": 189.19
-   },
    {
     "bot": "CrossSwing",
     "entry": 55.89,
@@ -343,18 +368,6 @@
     "stop": 58.23,
     "symbol": "INTC",
     "take": 49.92
-   },
-   {
-    "bot": "CrossSwing",
-    "entry": 458.14,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 480.91,
-    "symbol": "MSFT",
-    "take": 412.21
-   },
-   {
-    "symbol": "MSTR261218P00067000 / MSTR261218P00062000"
    }
   ],
   "trading_mode": "PAPER",
