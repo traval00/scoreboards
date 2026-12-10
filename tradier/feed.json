@@ -130,7 +130,7 @@
    }
   ],
   "closed": 5,
-  "heartbeat_ts": 1796923780,
+  "heartbeat_ts": 1796923807,
   "lane": "ON",
   "last_events": [
    {
@@ -190,42 +190,6 @@
   ],
   "closed": 2,
   "closed_trades": [
-   {
-    "closed_ts": "2026-12-09T16:06:10.558392+00:00",
-    "direction": "SHORT",
-    "entry": 359.015,
-    "exit": 359.625,
-    "pnl": -0.61,
-    "qty": 1.0,
-    "symbol": "UNH"
-   },
-   {
-    "closed_ts": "2026-12-09T16:05:56.879240+00:00",
-    "direction": "SHORT",
-    "entry": 62.245,
-    "exit": 62.325,
-    "pnl": -0.08,
-    "qty": 1.0,
-    "symbol": "UBER"
-   },
-   {
-    "closed_ts": "2026-12-09T16:05:34.772500+00:00",
-    "direction": "SHORT",
-    "entry": 359.29,
-    "exit": 359.05,
-    "pnl": 0.24,
-    "qty": 1.0,
-    "symbol": "TSLA"
-   },
-   {
-    "closed_ts": "2026-12-09T16:04:55.956417+00:00",
-    "direction": "LONG",
-    "entry": 183.57,
-    "exit": 187.45,
-    "pnl": 3.88,
-    "qty": 1.0,
-    "symbol": "PLTR"
-   },
    {
     "closed_ts": "2026-12-09T16:04:32.703662+00:00",
     "direction": "SHORT",
@@ -316,7 +280,7 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796923780,
+  "heartbeat_ts": 1796923807,
   "lane": "ON",
   "last_events": [
    {
