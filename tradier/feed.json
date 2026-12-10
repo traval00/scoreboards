@@ -130,7 +130,7 @@
    }
   ],
   "closed": 3,
-  "heartbeat_ts": 1796912562,
+  "heartbeat_ts": 1796912809,
   "lane": "ON",
   "last_events": [
    {
@@ -194,7 +194,7 @@
    }
   ],
   "closed": 2,
-  "heartbeat_ts": 1796912562,
+  "heartbeat_ts": 1796912809,
   "lane": "ON",
   "last_events": [
    {
@@ -236,14 +236,23 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 9, 3:00 PM CT: 1 stocks open - OLDCO (paper)",
-    "ts": 1796850000.0
+    "text": "Exit manager checked the book Dec 10, 8:26 AM CT: 2 stocks open - ADBE, MSFT (paper)",
+    "ts": 1796912801.470644
    }
   ],
   "mode": "PAPER",
   "open_positions": [
    {
-    "symbol": "OLDCO"
+    "bot": "CrossSwing",
+    "qty": 1,
+    "side": "sell_short",
+    "symbol": "ADBE"
+   },
+   {
+    "bot": "CrossSwing",
+    "qty": 1,
+    "side": "sell_short",
+    "symbol": "MSFT"
    }
   ],
   "trading_mode": "PAPER",
