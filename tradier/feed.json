@@ -113,7 +113,7 @@
     "status": "SHADOW"
    },
    {
-    "closed": 2,
+    "closed": 1,
     "name": "MoverBot",
     "status": "PAPER"
    },
@@ -122,19 +122,17 @@
     "status": "SHADOW"
    },
    {
+    "closed": 0,
+    "losses": 0,
     "name": "VwapBot",
-    "status": "SHADOW"
+    "status": "PAPER",
+    "wins": 0
    }
   ],
   "closed": 4,
-  "heartbeat_ts": 1796920816,
+  "heartbeat_ts": 1796921100,
   "lane": "ON",
   "last_events": [
-   {
-    "kind": "open",
-    "text": "sell_to_close 1 F261218P00011670 market (paper)",
-    "ts": 1796832285.647422
-   },
    {
     "kind": "open",
     "text": "sell_to_close 1 PLTR261218C00182500 market (paper)",
@@ -146,6 +144,7 @@
     "ts": 1796832321.539438
    },
    {
+    "bot": "VwapBot",
     "kind": "open",
     "text": "sell_to_close 1 TSLA261216P00355000 market (paper)",
     "ts": 1796832346.059013
@@ -164,6 +163,11 @@
     "kind": "open",
     "text": "close spread x1.0 on AVGO @ net credit 0.75 - legs: sell_to_close AVGO261218C00355000, buy_to_close AVGO261218C00360000 (paper)",
     "ts": 1796915679.590987
+   },
+   {
+    "kind": "open",
+    "text": "debit spread x1 on CAT @ net debit 2.1 - legs: buy_to_open CAT261218P00527500, sell_to_open CAT261218P00522500 (paper)",
+    "ts": 1796921068.176606
    }
   ],
   "mode": "PAPER",
@@ -186,6 +190,42 @@
   ],
   "closed": 2,
   "closed_trades": [
+   {
+    "closed_ts": "2026-12-09T16:06:10.558392+00:00",
+    "direction": "SHORT",
+    "entry": 359.015,
+    "exit": 359.625,
+    "pnl": -0.61,
+    "qty": 1.0,
+    "symbol": "UNH"
+   },
+   {
+    "closed_ts": "2026-12-09T16:05:56.879240+00:00",
+    "direction": "SHORT",
+    "entry": 62.245,
+    "exit": 62.325,
+    "pnl": -0.08,
+    "qty": 1.0,
+    "symbol": "UBER"
+   },
+   {
+    "closed_ts": "2026-12-09T16:05:34.772500+00:00",
+    "direction": "SHORT",
+    "entry": 359.29,
+    "exit": 359.05,
+    "pnl": 0.24,
+    "qty": 1.0,
+    "symbol": "TSLA"
+   },
+   {
+    "closed_ts": "2026-12-09T16:04:55.956417+00:00",
+    "direction": "LONG",
+    "entry": 183.57,
+    "exit": 187.45,
+    "pnl": 3.88,
+    "qty": 1.0,
+    "symbol": "PLTR"
+   },
    {
     "closed_ts": "2026-12-09T16:04:32.703662+00:00",
     "direction": "SHORT",
@@ -276,7 +316,7 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796920816,
+  "heartbeat_ts": 1796921100,
   "lane": "ON",
   "last_events": [
    {
@@ -320,41 +360,14 @@
    },
    {
     "kind": "check",
-    "text": "Exit manager checked the book Dec 10, 10:37 AM CT: 4 stocks open - ADBE, INTC, MSFT, MSTR261218P00067000 / MSTR261218P00062000 (paper)",
-    "ts": 1796920627.395969
+    "text": "Exit manager checked the book Dec 10, 10:44 AM CT: 1 stocks open - CAT261218P00527500 / CAT261218P00522500 (paper)",
+    "ts": 1796921082.006336
    }
   ],
   "mode": "PAPER",
   "open_positions": [
    {
-    "bot": "CrossSwing",
-    "entry": 209.99,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 220.72,
-    "symbol": "ADBE",
-    "take": 189.19
-   },
-   {
-    "bot": "CrossSwing",
-    "entry": 55.89,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 58.23,
-    "symbol": "INTC",
-    "take": 49.92
-   },
-   {
-    "bot": "CrossSwing",
-    "entry": 458.14,
-    "qty": 1,
-    "side": "sell_short",
-    "stop": 480.91,
-    "symbol": "MSFT",
-    "take": 412.21
-   },
-   {
-    "symbol": "MSTR261218P00067000 / MSTR261218P00062000"
+    "symbol": "CAT261218P00527500 / CAT261218P00522500"
    }
   ],
   "trading_mode": "PAPER",
