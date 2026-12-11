@@ -127,7 +127,7 @@
    }
   ],
   "closed": 6,
-  "heartbeat_ts": 1796949413,
+  "heartbeat_ts": 1796949602,
   "lane": "ON",
   "last_events": [
    {
@@ -187,60 +187,6 @@
   "closed": 4,
   "closed_trades": [
    {
-    "closed_ts": "2026-12-10T20:31:29.473Z",
-    "direction": "SHORT",
-    "entry": 458.51,
-    "exit": 441.9,
-    "pnl": 16.61,
-    "qty": 1.0,
-    "symbol": "MSFT"
-   },
-   {
-    "closed_ts": "2026-12-10T20:31:05.293Z",
-    "direction": "SHORT",
-    "entry": 210.3497,
-    "exit": 202.56,
-    "pnl": 7.79,
-    "qty": 1.0,
-    "symbol": "ADBE"
-   },
-   {
-    "closed_ts": "2026-12-09T16:06:10.558392+00:00",
-    "direction": "SHORT",
-    "entry": 359.015,
-    "exit": 359.625,
-    "pnl": -0.61,
-    "qty": 1.0,
-    "symbol": "UNH"
-   },
-   {
-    "closed_ts": "2026-12-09T16:05:56.879240+00:00",
-    "direction": "SHORT",
-    "entry": 62.245,
-    "exit": 62.325,
-    "pnl": -0.08,
-    "qty": 1.0,
-    "symbol": "UBER"
-   },
-   {
-    "closed_ts": "2026-12-09T16:05:34.772500+00:00",
-    "direction": "SHORT",
-    "entry": 359.29,
-    "exit": 359.05,
-    "pnl": 0.24,
-    "qty": 1.0,
-    "symbol": "TSLA"
-   },
-   {
-    "closed_ts": "2026-12-09T16:04:55.956417+00:00",
-    "direction": "LONG",
-    "entry": 183.57,
-    "exit": 187.45,
-    "pnl": 3.88,
-    "qty": 1.0,
-    "symbol": "PLTR"
-   },
-   {
     "closed_ts": "2026-12-09T16:04:32.703662+00:00",
     "direction": "SHORT",
     "entry": 11.805,
@@ -293,6 +239,24 @@
     "pnl": -5.81,
     "qty": 1.0,
     "symbol": "MSTR"
+   },
+   {
+    "closed_ts": "2026-12-09T14:34:58.850Z",
+    "direction": "SHORT",
+    "entry": 61.14,
+    "exit": 67.77,
+    "pnl": -6.63,
+    "qty": 1.0,
+    "symbol": "MSTR"
+   },
+   {
+    "closed_ts": "2026-12-09T14:34:08.010Z",
+    "direction": "SHORT",
+    "entry": 95.4199,
+    "exit": 103.2,
+    "pnl": -7.78,
+    "qty": 1.0,
+    "symbol": "COIN"
    }
   ],
   "entries_today": [
@@ -312,7 +276,7 @@
     "tier": "AUTO (85+)"
    }
   ],
-  "heartbeat_ts": 1796949413,
+  "heartbeat_ts": 1796949602,
   "lane": "ON",
   "last_events": [
    {
